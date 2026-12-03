@@ -36,6 +36,7 @@ begin
   assert web.record_contact_click(v_input)->>'status' = 'accepted', 'First click accepted';
   assert web.record_contact_click(v_input)->>'status' = 'duplicate', 'Duplicate click ignored';
   assert web.record_contact_click(v_input || jsonb_build_object('payloadHash',repeat('d',64)))->>'status' = 'conflict', 'Changed click conflicts';
+  assert (select trust_class from web.contact_click_events where event_id=v_id) = 'untrusted_public', 'Public click must remain untrusted telemetry';
   assert (select count(*) from public.phone_clicks c join web.contact_click_events e on e.legacy_id=c.id where e.event_id=v_id) = 1, 'One legacy click';
 end;
 $$;

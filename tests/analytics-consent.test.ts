@@ -60,7 +60,7 @@ test('contact API rejects admin/origin/no-consent and uses the idempotent reposi
   assert.equal((await post(req({...body,consent:false}))).status,400);
   assert.equal((await post(req({...body,url:'/estatisticas'}))).status,400);
   assert.equal((await post(req())).status,200); assert.equal((await (await post(req({ ...body, attribution: { status: 'partial' } }))).json()).duplicate,true);
-  assert.equal(inputs.length,2); const saved=inputs[0] as {url:string; payloadHash:string}; assert.equal(saved.url,'/contact'); assert.match(saved.payloadHash,/^[a-f0-9]{64}$/);
+  assert.equal(inputs.length,2); const saved=inputs[0] as {url:string; payloadHash:string; trustClass:string}; assert.equal(saved.url,'/contact'); assert.equal(saved.trustClass,'untrusted_public'); assert.match(saved.payloadHash,/^[a-f0-9]{64}$/);
   assert.equal(saved.payloadHash, (inputs[1] as {payloadHash:string}).payloadHash, 'attribution changes must not conflict with an identical click intent');
 });
 

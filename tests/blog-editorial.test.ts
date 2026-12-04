@@ -13,9 +13,10 @@ test('commercial destinations follow the subject instead of incidental words in 
     '40-horas-formacao-obrigatoria-empresas': '/servicos/formacao-certificada/',
     'plano-prevencao-controlo-legionella-empresas': '/servicos/legionella/',
     'controlo-pragas-obrigatorio-legislacao-haccp': '/servicos/controlo-pragas/',
+    'produtos-limpeza-supermercado-cozinha-profissional': '/servicos/seguranca-alimentar/',
   };
   for (const [slug, url] of Object.entries(expected)) assert.equal(getServiceCta(slug)?.url, url);
-  assert.equal(Object.keys(BLOG_EDITORIAL).length, 29);
+  assert.equal(Object.keys(BLOG_EDITORIAL).length, 30);
   assert.equal(getServiceCta('unreviewed-new-article'), null);
   assert.equal(getServiceCta('sistema-volta-cobrar-devolver-deposito-estabelecimento'), null);
 });

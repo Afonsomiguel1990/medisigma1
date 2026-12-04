@@ -5,6 +5,7 @@ import { adminFetch } from '@/lib/admin-client';
 import { useEffect, useState } from 'react';
 import { PostWithTags } from '@/lib/posts';
 import { FacebookVideo } from '@/components/facebook-video';
+import { FoodHygieneVideo } from '@/components/food-hygiene-video';
 import { compileMDX } from 'next-mdx-remote/rsc';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -35,7 +36,7 @@ export default function PreviewPostPage({ params }: { params: Promise<{ id: stri
         if (data.post.content_mdx) {
           const { content: compiledContent } = await compileMDX({
             source: data.post.content_mdx,
-            components: { FacebookVideo },
+            components: { FacebookVideo, FoodHygieneVideo },
             options: {
               parseFrontmatter: false,
               mdxOptions: { remarkPlugins: [remarkSafeEditorial] },

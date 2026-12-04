@@ -44,6 +44,7 @@ export const CookieConsentComponent = () => {
         marketing: {
           services: {
             facebook: { label: "Vídeos do Facebook" },
+            instagram: { label: "Vídeos do Instagram" },
           },
         },
       },
@@ -86,7 +87,7 @@ export const CookieConsentComponent = () => {
                 {
                   title: "Cookies de Marketing e Publicidade",
                   description:
-                    "Estes cookies são utilizados para lhe apresentar anúncios relevantes e medir campanhas. Esta categoria inclui os vídeos incorporados do Facebook, que só carregam quando permite esse serviço. Ao carregar um vídeo, o Facebook pode recolher dados sobre a sua visita e utilizar cookies.",
+                    "Esta categoria inclui os vídeos do Facebook e do Instagram. Pode autorizar cada serviço em separado. Ao carregar um vídeo, a plataforma pode recolher dados sobre a sua visita e utilizar cookies.",
                   linkedCategory: "marketing",
                 },
                 {

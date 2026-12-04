@@ -31,7 +31,7 @@ export default function PoliticaDeCookiesPage() {
         <ul>
           <li><strong>Cookies Estritamente Necessários:</strong> Guardam a sua escolha de consentimento para a aplicar nas visitas seguintes.</li>
           <li><strong>Cookies de Análise e Desempenho:</strong> Com o seu consentimento, ajudam a perceber as páginas consultadas, as origens das visitas, os pedidos enviados e os cliques de contacto. A observação começa nesse momento e não recupera a navegação anterior ao consentimento.</li>
-          <li><strong>Cookies de Marketing:</strong> A categoria inclui o serviço de vídeos do Facebook. Estes vídeos só carregam quando autoriza esse serviço. Ao carregar um vídeo, o Facebook pode recolher dados da visita e utilizar cookies próprios.</li>
+          <li><strong>Cookies de Marketing:</strong> Pode autorizar os vídeos do Facebook e do Instagram em separado. Ao carregar um vídeo, a plataforma que o aloja pode recolher dados da visita e utilizar cookies próprios.</li>
         </ul>
 
         <h2 className="text-2xl font-semibold mt-6 mb-4">Que cookies utilizamos?</h2>
@@ -63,8 +63,8 @@ export default function PoliticaDeCookiesPage() {
               </tr>
               <tr>
                 <td className="border border-gray-300 p-2 font-semibold">Marketing</td>
-                <td className="border border-gray-300 p-2">Cookies de terceiros do Facebook</td>
-                <td className="border border-gray-300 p-2">Podem ser utilizados quando autoriza o serviço de vídeos do Facebook. Os nomes dependem do serviço carregado.</td>
+                <td className="border border-gray-300 p-2">Cookies de terceiros do Facebook e do Instagram</td>
+                <td className="border border-gray-300 p-2">Podem ser utilizados quando autoriza os vídeos da respetiva plataforma. Os nomes dependem do serviço carregado.</td>
               </tr>
             </tbody>
           </table>

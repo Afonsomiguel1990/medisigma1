@@ -1,7 +1,7 @@
 type Node = { type:string; name?:string; url?:string; value?:unknown; attributes?: { type:string; name:string; value:unknown }[]; children?:Node[] };
 const tags = new Set('a abbr b blockquote br caption code dd del details div dl dt em figcaption figure h1 h2 h3 h4 h5 h6 hr i img kbd li mark ol p pre s small span strong sub summary sup table tbody td th thead tr u ul'.split(' '));
 const attributes = new Set(['className','id','title','lang','dir','href','src','alt','width','height','target','rel','colSpan','rowSpan','scope','start','open']);
-const fixedComponents = new Set(['FacebookVideo', 'NoiseAssessmentMedia']);
+const fixedComponents = new Set(['FacebookVideo', 'FoodHygieneVideo', 'NoiseAssessmentMedia']);
 export function safeEditorialUrl(value:string) {
   if (/[\u0000-\u0020\u007f\\]/.test(value) || value.startsWith('//')) return false;
   return /^(?:https?:\/\/|mailto:|tel:|#|\/(?!\/))/.test(value) || (!value.includes(':') && !value.startsWith('\\'));

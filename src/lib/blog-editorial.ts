@@ -37,6 +37,7 @@ export const BLOG_EDITORIAL: Record<string, EditorialEntry> = {
   'controlo-pragas-obrigatorio-legislacao-haccp': { topic: 'pests', service: 'pests' },
   'plano-controlo-pragas-haccp-dossier-empresa': { topic: 'pests', service: 'pests' },
   'seguranca-restauracao-testemunho-restaurante-o-ramiro': { topic: 'food', service: 'food' },
+  'produtos-limpeza-supermercado-cozinha-profissional': { topic: 'food', service: 'food' },
   'investir-sst-lucro-empresas': { topic: 'sst', service: 'sst' },
   'prevenir-quedas-tropecoes-trabalho-portugal': { topic: 'sst', service: 'sst' },
   'lesoes-musculoesqueleticas-trabalho-prevencao': { topic: 'sst', service: 'sst' },

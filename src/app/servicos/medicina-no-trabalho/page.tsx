@@ -6,12 +6,15 @@ import { siteConfig } from "@/lib/config";
 import { ContactLink } from "@/components/custom/contact-link";
 import ContactForm from '@/components/ContactForm';
 import { RestaurantTestimonial } from '@/components/sections/restaurant-testimonial';
+import { DEFAULT_OG_IMAGE } from "@/lib/social-metadata";
 
 export const metadata: Metadata = {
   title: "Medicina no Trabalho | Exames Médicos Profissionais",
   description: "Serviços especializados de medicina no trabalho em Portugal. Exames médicos admissionais, periódicos e ocasionais. Vigilância da saúde dos trabalhadores conforme legislação.",
   keywords: "medicina no trabalho, exames médicos profissionais, vigilância saúde trabalhadores, exames admissionais, exames periódicos, medicina ocupacional, saúde ocupacional, médico do trabalho",
   openGraph: {
+    url: "https://www.medisigma.pt/servicos/medicina-no-trabalho/",
+    images: [DEFAULT_OG_IMAGE],
     title: "Medicina no Trabalho | Exames Médicos Profissionais | MediSigma",
     description: "Serviços especializados de medicina no trabalho em Portugal. Exames médicos admissionais, periódicos e ocasionais.",
     type: "website",

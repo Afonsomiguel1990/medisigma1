@@ -33,12 +33,12 @@ export const metadata: Metadata = {
     },
   ],
   creator: "Dra. Ana Simões",
+  // No title, description or url here: these are inherited by every page that
+  // does not define its own openGraph/twitter. Next fills them from each
+  // page's own title and description instead.
   openGraph: {
     type: "website",
     locale: "pt_PT",
-    url: siteConfig.url,
-    title: "Medicina do Trabalho em Portugal | Medisigma - Segurança e Saúde",
-    description: siteConfig.description,
     siteName: siteConfig.name,
   },
   alternates: {
@@ -46,8 +46,6 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Medicina do Trabalho em Portugal | Medisigma - Segurança e Saúde",
-    description: siteConfig.description,
     creator: "Dra. Ana Simões",
   },
   robots: {

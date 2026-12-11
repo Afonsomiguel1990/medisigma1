@@ -6,12 +6,15 @@ import { ShieldCheck, CheckCircle, FileText } from 'lucide-react';
 import { siteConfig } from "@/lib/config";
 import { ContactLink } from "@/components/custom/contact-link";
 import ContactForm from '@/components/ContactForm';
+import { DEFAULT_OG_IMAGE } from "@/lib/social-metadata";
 
 export const metadata: Metadata = {
     title: 'Manutenção de Extintores | Certificação NP 4413',
     description: 'Manutenção de extintores, verificação do estado dos equipamentos e registo das intervenções. Peça uma proposta para as suas instalações.',
     keywords: 'manutenção extintores, recarga extintores, NP 4413, segurança contra incêndios, medisigma',
     openGraph: {
+        url: "https://www.medisigma.pt/servicos/manutencao-extintores/",
+        images: [DEFAULT_OG_IMAGE],
         title: 'Manutenção de Extintores | Certificação NP 4413 | MediSigma',
         description: 'Manutenção de extintores e acompanhamento das necessidades identificadas nas instalações.',
         type: 'website',

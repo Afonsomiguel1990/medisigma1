@@ -8,12 +8,15 @@ import { siteConfig } from "@/lib/config";
 import { ContactLink } from "@/components/custom/contact-link";
 import ContactForm from '@/components/ContactForm';
 import { RestaurantTestimonial } from '@/components/sections/restaurant-testimonial';
+import { DEFAULT_OG_IMAGE } from "@/lib/social-metadata";
 
 export const metadata: Metadata = {
   title: "Segurança no Trabalho | Avaliação de Riscos",
   description: "Segurança no trabalho para empresas em Portugal. Avaliação de riscos, prevenção de acidentes, auditorias e formação adaptadas à atividade.",
   keywords: "segurança no trabalho, prevenção acidentes trabalho, avaliação riscos, técnico segurança trabalho, higiene trabalho, SST, vistorias técnicas, formação segurança, doenças profissionais",
   openGraph: {
+    url: "https://www.medisigma.pt/servicos/seguranca-no-trabalho/",
+    images: [DEFAULT_OG_IMAGE],
     title: "Segurança no Trabalho | Avaliação de Riscos - Medisigma",
     description: "Segurança no trabalho para empresas em Portugal. Avaliação de riscos, prevenção de acidentes, auditorias e formação adaptadas à atividade.",
     type: "website",

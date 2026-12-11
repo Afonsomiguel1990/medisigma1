@@ -5,6 +5,7 @@ import ContactForm from "@/components/ContactForm";
 import { CheckCircle, Flame, Shield, Info, MousePointerClick } from "lucide-react";
 import { siteConfig } from "@/lib/config";
 import { ContactLink } from "@/components/custom/contact-link";
+import { DEFAULT_OG_IMAGE } from "@/lib/social-metadata";
 
 export const metadata: Metadata = {
     title: "SinalSigma | Sinalética de Segurança",
@@ -22,6 +23,8 @@ export const metadata: Metadata = {
         "Grupo Medisigma"
     ],
     openGraph: {
+        url: "https://www.medisigma.pt/signalsigma/",
+        images: [DEFAULT_OG_IMAGE],
         title: "SinalSigma | Sinalética de Segurança - Medisigma",
         description: "Sinalética e sinalização de segurança para empresas. A SinalSigma, do Grupo Medisigma, prepara soluções de emergência, orientação e informação.",
         type: "website",

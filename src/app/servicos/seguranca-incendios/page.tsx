@@ -6,12 +6,15 @@ import { ShieldCheck, FileText, Users, Zap, DoorOpen, DraftingCompass, CheckCirc
 import { siteConfig } from "@/lib/config";
 import { ContactLink } from "@/components/custom/contact-link";
 import ContactForm from '@/components/ContactForm';
+import { DEFAULT_OG_IMAGE } from "@/lib/social-metadata";
 
 export const metadata: Metadata = {
   title: 'Segurança Contra Incêndios (SCIE) | Medidas e Extintores',
   description: 'Serviços completos de SCIE: elaboração de Medidas de Autoproteção, Projetos de Segurança, e comércio e manutenção de extintores. Conformidade com a Lei n.º 123/2019.',
   keywords: 'segurança contra incêndios, SCIE, medidas de autoproteção, projetos de segurança, manutenção de extintores, NP 4413, Lei 123/2019, MediSigma',
   openGraph: {
+    url: "https://www.medisigma.pt/servicos/seguranca-incendios/",
+    images: [DEFAULT_OG_IMAGE],
     title: 'Segurança Contra Incêndios (SCIE) | Medidas e Extintores | MediSigma',
     description: 'Serviços completos de SCIE: Medidas de Autoproteção, Projetos de Segurança, e manutenção de extintores.',
     type: 'website',

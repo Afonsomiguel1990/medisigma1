@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { qualityPolicyMission, qualityPolicyPath, qualityPolicyTitle } from '@/content/quality-policy';
 import { siteConfig } from '@/lib/site';
 import valuesImage from './valores.webp';
+import { DEFAULT_OG_IMAGE } from "@/lib/social-metadata";
 
 const description = 'Política da Qualidade, missão, visão e valores do Grupo Medisigma.';
 const canonical = new URL(qualityPolicyPath, siteConfig.url).href;
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
   authors: [{ name: siteConfig.name }],
   creator: siteConfig.name,
   alternates: { canonical },
-  openGraph: { type: 'website', locale: 'pt_PT', siteName: siteConfig.name, title: qualityPolicyTitle, description, url: canonical },
+  openGraph: { type: 'website', locale: 'pt_PT', siteName: siteConfig.name, title: qualityPolicyTitle, description, url: canonical, images: [DEFAULT_OG_IMAGE] },
   twitter: { card: 'summary', title: qualityPolicyTitle, description },
 };
 

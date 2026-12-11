@@ -6,12 +6,15 @@ import Link from 'next/link';
 import { siteConfig } from "@/lib/config";
 import { ContactLink } from "@/components/custom/contact-link";
 import ContactForm from '@/components/ContactForm';
+import { DEFAULT_OG_IMAGE } from "@/lib/social-metadata";
 
 export const metadata: Metadata = {
   title: 'Formação Certificada DGERT | Cursos de Segurança e Saúde',
   description: 'Formação para empresas em segurança no trabalho, saúde e proteção de pessoas e bens. Programas, duração e documentação definidos na proposta.',
   keywords: 'formação certificada, DGERT, cursos segurança no trabalho, cursos primeiros socorros, formação HACCP, segurança e higiene no trabalho, medidas de autoproteção, MediSigma',
   openGraph: {
+    url: "https://www.medisigma.pt/servicos/formacao-certificada/",
+    images: [DEFAULT_OG_IMAGE],
     title: 'Formação Certificada DGERT | MediSigma',
     description: 'Formação profissional certificada e à medida das necessidades da sua empresa.',
     type: "website",

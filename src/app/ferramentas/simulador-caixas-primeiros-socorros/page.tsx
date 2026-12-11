@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import SimuladorCaixasPrimeirosSocorrosClient from "./SimuladorCaixasPrimeirosSocorrosClient";
 import { COPY, PAGE_METADATA } from "./copy";
+import { DEFAULT_OG_IMAGE } from "@/lib/social-metadata";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_METADATA.title },
@@ -8,6 +9,8 @@ export const metadata: Metadata = {
   keywords:
     "simulador caixas primeiros socorros, caixa primeiros socorros empresa, mala primeiros socorros, kit primeiros socorros, DGS primeiros socorros trabalho, segurança no trabalho",
   openGraph: {
+    url: "https://www.medisigma.pt/ferramentas/simulador-caixas-primeiros-socorros/",
+    images: [DEFAULT_OG_IMAGE],
     title: PAGE_METADATA.title,
     description: PAGE_METADATA.description,
     type: "website",

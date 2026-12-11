@@ -5,12 +5,15 @@ import { siteConfig } from "@/lib/config";
 import { ContactLink } from "@/components/custom/contact-link";
 import ContactForm from '@/components/ContactForm';
 import { CheckCircle } from 'lucide-react';
+import { DEFAULT_OG_IMAGE } from "@/lib/social-metadata";
 
 export const metadata: Metadata = {
     title: 'Perguntas Frequentes sobre Legionella',
     description: 'Tire todas as dúvidas sobre o Plano de Prevenção e Controlo da Legionella (PPCL). Saiba o que diz a lei, as coimas e os serviços Medisigma.',
     keywords: 'legionella, faq legionella, perguntas frequentes legionella, prevenção legionella, plano de controlo legionella, medisigma',
     openGraph: {
+        url: "https://www.medisigma.pt/faqs/legionella/",
+        images: [DEFAULT_OG_IMAGE],
         title: 'Perguntas Frequentes sobre Legionella | Medisigma',
         description: 'Tire todas as dúvidas sobre o Plano de Prevenção e Controlo da Legionella (PPCL). Saiba o que diz a lei, as coimas e os serviços.',
         type: 'website',

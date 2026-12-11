@@ -6,6 +6,7 @@ import { FileText, BookOpen, ClipboardCheck, AlertTriangle, FileWarning, Search,
 import Link from 'next/link'
 import { siteConfig } from "@/lib/config";
 import { ContactLink } from "@/components/custom/contact-link";
+import { DEFAULT_OG_IMAGE } from "@/lib/social-metadata";
 import ContactForm from '@/components/ContactForm'
 
 export const metadata: Metadata = {
@@ -13,6 +14,8 @@ export const metadata: Metadata = {
   description: "Implementação e acompanhamento de HACCP para restaurantes e empresas do setor alimentar. Documentação, procedimentos e visitas técnicas. Peça uma proposta.",
   keywords: "segurança alimentar, HACCP, sistema segurança alimentar, auditoria alimentar, análises microbiológicas, higiene alimentar, controlo qualidade alimentar, formação HACCP, consultoria alimentar",
   openGraph: {
+    url: "https://www.medisigma.pt/servicos/seguranca-alimentar/",
+    images: [DEFAULT_OG_IMAGE],
     title: "Segurança Alimentar | Sistemas HACCP e Consultoria | MediSigma",
     description: "Implementação de sistemas HACCP e consultoria em segurança alimentar para empresas do setor alimentar.",
     type: "website",

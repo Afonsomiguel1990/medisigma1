@@ -5,12 +5,15 @@ import { siteConfig } from "@/lib/config";
 import { ContactLink } from "@/components/custom/contact-link";
 import ContactForm from '@/components/ContactForm';
 import { CheckCircle } from 'lucide-react';
+import { DEFAULT_OG_IMAGE } from "@/lib/social-metadata";
 
 export const metadata: Metadata = {
     title: 'Perguntas Frequentes sobre Manutenção de Extintores',
     description: 'Tire todas as dúvidas sobre a obrigatoriedade da Manutenção de Extintores (NP 4413:2019), validade, coimas e os serviços certificados Medisigma.',
     keywords: 'manutenção extintores faq, perguntas frequentes extintores, np 4413, validade extintor, medisigma extintores',
     openGraph: {
+        url: "https://www.medisigma.pt/faqs/manutencao-extintores/",
+        images: [DEFAULT_OG_IMAGE],
         title: 'Perguntas Frequentes sobre Manutenção de Extintores | Medisigma',
         description: 'Tire todas as dúvidas sobre a obrigatoriedade da Manutenção de Extintores (NP 4413:2019), validade, coimas e os serviços.',
         type: 'website',

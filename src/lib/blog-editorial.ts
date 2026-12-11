@@ -22,6 +22,7 @@ type EditorialEntry = { topic: Topic; service: keyof typeof services | null };
 export const BLOG_EDITORIAL: Record<string, EditorialEntry> = {
   'ruido-no-trabalho-avaliacao-medicao': { topic: 'sst', service: 'noise' },
   '40-horas-formacao-obrigatoria-empresas': { topic: 'training', service: 'training' },
+  'fundo-compensacao-trabalho-formacao-passo-a-passo': { topic: 'training', service: 'training' },
   'medicina-trabalho-exames-obrigatorios': { topic: 'medicine', service: 'medicine' },
   'ficha-aptidao-trabalho-validade': { topic: 'medicine', service: 'medicine' },
   'kit-primeiros-socorros-empresa': { topic: 'sst', service: 'kit' },

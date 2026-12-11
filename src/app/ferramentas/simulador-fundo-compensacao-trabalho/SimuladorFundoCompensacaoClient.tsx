@@ -112,10 +112,6 @@ export default function SimuladorFundoCompensacaoClient() {
     }
   };
 
-  const scrollToResult = () => {
-    document.getElementById("resultado")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
   const handleProposalSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (submissionBusy.current) return;
@@ -241,8 +237,10 @@ export default function SimuladorFundoCompensacaoClient() {
       </section>
 
       <section className="container mx-auto max-w-6xl px-4 pb-24 sm:px-6 md:px-8 lg:pb-16">
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-start">
-          <div className="min-w-0 space-y-6">
+        {/* Mobile order: inputs, summary and proposal form, then supporting content.
+            Desktop keeps inputs and supporting content on the left and the sticky summary on the right. */}
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-start lg:gap-8">
+          <div className="min-w-0 lg:col-start-1 lg:row-start-1">
             <Card className="rounded-2xl border-secondary/15 bg-white shadow-sm">
               <CardHeader className="px-5 pb-0 pt-5 md:px-6">
                 <h2 className="text-2xl font-bold leading-tight text-gray-900">
@@ -434,36 +432,16 @@ export default function SimuladorFundoCompensacaoClient() {
                       ) : null}
                     </div>
 
-                    <div className="rounded-xl border border-gray-200 bg-gray-50 p-4 text-sm text-gray-700">
-                      <p className="font-semibold text-gray-900">{COPY.form.estimateDisclaimerTitle}</p>
-                      <ul className="mt-2 list-disc space-y-1 pl-5 text-xs leading-relaxed text-gray-600">
-                        {COPY.form.estimateDisclaimerItems.map((item) => (
-                          <li key={item}>{item}</li>
-                        ))}
-                      </ul>
-                      <p className="mt-3 text-xs leading-relaxed text-gray-700">
-                        {COPY.form.estimateConfirmText}{" "}
-                        <a
-                          href={FCT_PORTAL_URL}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="font-medium text-secondary underline underline-offset-2"
-                        >
-                          {FCT_PORTAL_URL}
-                        </a>
-                      </p>
-                    </div>
                   </div>
                 )}
               </CardContent>
             </Card>
-
-            <NextStepsCard />
-            <LegalCard />
-            <FaqCard />
           </div>
 
-          <div className="min-w-0 space-y-6 lg:sticky lg:top-28" id="resultado">
+          <div
+            className="min-w-0 scroll-mt-24 space-y-6 lg:sticky lg:top-28 lg:col-start-2 lg:row-span-2 lg:row-start-1"
+            id="resultado"
+          >
             <ResultCard
               result={result}
               deadline={activeDeadline}
@@ -471,7 +449,7 @@ export default function SimuladorFundoCompensacaoClient() {
               onRequestPlan={scrollToProposal}
             />
 
-            <div ref={proposalRef} id="pedir-plano">
+            <div ref={proposalRef} id="pedir-plano" className="scroll-mt-24">
               <ProposalForm
                 formStatus={formStatus}
                 formError={formError}
@@ -483,6 +461,13 @@ export default function SimuladorFundoCompensacaoClient() {
                 onSubmit={handleProposalSubmit}
               />
             </div>
+          </div>
+
+          <div className="min-w-0 space-y-6 lg:col-start-1 lg:row-start-2">
+            {mode === "estimate" ? <EstimateDisclaimerCard /> : null}
+            <NextStepsCard />
+            <LegalCard />
+            <FaqCard />
           </div>
         </div>
       </section>
@@ -501,15 +486,41 @@ export default function SimuladorFundoCompensacaoClient() {
             <Button
               type="button"
               size="sm"
-              onClick={scrollToResult}
+              onClick={scrollToProposal}
               className="shrink-0 bg-secondary text-white hover:bg-secondary/90"
             >
-              Ver resumo
+              Pedir plano
             </Button>
           </div>
         </div>
       ) : null}
     </main>
+  );
+}
+
+function EstimateDisclaimerCard() {
+  return (
+    <Card className="rounded-2xl border-gray-200 bg-gray-50 shadow-sm">
+      <CardContent className="px-5 py-5 text-sm text-gray-700 md:px-6">
+        <h2 className="text-base font-semibold text-gray-900">{COPY.form.estimateDisclaimerTitle}</h2>
+        <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-gray-600">
+          {COPY.form.estimateDisclaimerItems.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+        <p className="mt-3 text-sm leading-relaxed text-gray-700">
+          {COPY.form.estimateConfirmText}{" "}
+          <a
+            href={FCT_PORTAL_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-secondary underline underline-offset-2"
+          >
+            {FCT_PORTAL_URL}
+          </a>
+        </p>
+      </CardContent>
+    </Card>
   );
 }
 

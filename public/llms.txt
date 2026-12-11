@@ -96,13 +96,45 @@ Este website não é um serviço de emergência, não realiza diagnóstico clín
 
 - [Simulador de Caixas de Primeiros Socorros](https://www.medisigma.pt/ferramentas/simulador-caixas-primeiros-socorros/): Estimativa informativa para necessidades empresariais; confirmar sempre o resultado com um profissional.
 - [Simulador do Fundo de Compensação do Trabalho](https://www.medisigma.pt/ferramentas/simulador-fundo-compensacao-trabalho/): Estima o valor máximo acumulado no FCT (0,925% da retribuição base e diuturnidades, 12 vezes por ano, de outubro de 2013 a março de 2023), o valor por trabalhador, os dias até ao prazo e a data limite para comunicar aos trabalhadores. É uma estimativa máxima: o saldo real confirma-se em fundoscompensacao.pt. O pedido de plano de formação usa POST /api/contact com servico Formação Certificada.
-- [Guia FCT para formação](https://www.medisigma.pt/blog/fundo-compensacao-trabalho-formacao-passo-a-passo/): Passo a passo para usar o saldo do Fundo de Compensação do Trabalho em formação certificada.
 - [Sigma Quest](https://www.medisigma.pt/jogos/sigma-quest/): Jogo educativo de segurança no trabalho com cinco locais de trabalho para identificar riscos; conteúdo de sensibilização, não substitui avaliação de riscos nem formação.
 - [Blog](https://www.medisigma.pt/blog/): Artigos e guias publicados pela Medisigma.
 - [FAQ geral](https://www.medisigma.pt/faqs/): Respostas a perguntas frequentes.
 - [FAQ Legionella](https://www.medisigma.pt/faqs/legionella/): Perguntas frequentes sobre Legionella.
 - [FAQ Manutenção de Extintores](https://www.medisigma.pt/faqs/manutencao-extintores/): Perguntas frequentes sobre manutenção de extintores.
 - [Newsletter](https://www.medisigma.pt/newsletter/): Página de subscrição de conteúdos e novidades.
+
+## Artigos do blog
+
+- [Como usar o Fundo de Compensação do Trabalho para pagar formação: passo a passo](https://www.medisigma.pt/blog/fundo-compensacao-trabalho-formacao-passo-a-passo/)
+- [Posso usar produtos de limpeza do supermercado na cozinha do meu restaurante?](https://www.medisigma.pt/blog/produtos-limpeza-supermercado-cozinha-profissional/)
+- [Vou abrir um restaurante. Como preparo o HACCP antes da primeira refeição?](https://www.medisigma.pt/blog/haccp-abrir-restaurante/)
+- [Ruído no trabalho: quando avaliar e medir](https://www.medisigma.pt/blog/ruido-no-trabalho-avaliacao-medicao/)
+- [Ficha de aptidão para o trabalho: quem emite, validade e o que a empresa deve fazer](https://www.medisigma.pt/blog/ficha-aptidao-trabalho-validade/)
+- [Segurança na restauração: o testemunho do Restaurante O Ramiro](https://www.medisigma.pt/blog/seguranca-restauracao-testemunho-restaurante-o-ramiro/)
+- [Controlo de pragas é obrigatório? Legislação, HACCP e formação](https://www.medisigma.pt/blog/controlo-pragas-obrigatorio-legislacao-haccp/)
+- [Bem-Estar nas Empresas: Como Apoiar a Retenção de Talento](https://www.medisigma.pt/blog/bem-estar-empresas-retencao-talento/)
+- [Medidas de Autoproteção SCIE: o que rever na época de incêndios](https://www.medisigma.pt/blog/medidas-autoprotecao-scie-epoca-incendios-empresas/)
+- [40 Horas de Formação Obrigatória: Guia Prático para Empresas](https://www.medisigma.pt/blog/40-horas-formacao-obrigatoria-empresas/)
+- [Lesões Musculoesqueléticas no Trabalho: Como Prevenir nas Empresas](https://www.medisigma.pt/blog/lesoes-musculoesqueleticas-trabalho-prevencao/)
+- [Plano de Controlo de Pragas no HACCP: O Que Deve Estar no Dossiê da Empresa](https://www.medisigma.pt/blog/plano-controlo-pragas-haccp-dossier-empresa/)
+- [Kit de Primeiros Socorros na Empresa: O Que Deve Ter e O Que Evitar](https://www.medisigma.pt/blog/kit-primeiros-socorros-empresa/)
+- [Gestão de Alergénios na Restauração: 14 Alergénios e Checklist HACCP](https://www.medisigma.pt/blog/gestao-alergenios-restauracao/)
+- [Segurança Alimentar em 2026: Tendências que Obrigam a Rever o HACCP](https://www.medisigma.pt/blog/seguranca-alimentar-2026-haccp-proteinas-verdes/)
+- [Sistema Volta em 2026: Cobrar e Devolver Depósito em Estabelecimentos](https://www.medisigma.pt/blog/sistema-volta-cobrar-devolver-deposito-estabelecimento/)
+- [Literacia Financeira nas Empresas: Um Tema de Bem-Estar Ocupacional](https://www.medisigma.pt/blog/literacia-financeira-empresas-saude-ocupacional/)
+- [Lagarta do Pinheiro: Como Proteger Trabalhadores e Espaços Verdes](https://www.medisigma.pt/blog/perigo-lagarta-do-pinheiro/)
+- [Agentes Cancerígenos, Mutagénicos e Reprotóxicos no Trabalho](https://www.medisigma.pt/blog/agentes-cancerigenos-trabalho-guia-prevencao/)
+- [Teletrabalho em Portugal: Direitos, Deveres e Segurança](https://www.medisigma.pt/blog/guia-teletrabalho-2025/)
+- [Inspeções da ACT: Guia para Preparar a Empresa e Evitar Coimas](https://www.medisigma.pt/blog/inspecoes-act-2025-guia-empresas/)
+- [Água da Torneira em 2026: O Que a Sua Empresa Precisa de Saber](https://www.medisigma.pt/blog/agua-torneira-2026-decreto-lei-69-2023/)
+- [Como Prevenir Quedas e Tropeções no Trabalho](https://www.medisigma.pt/blog/prevenir-quedas-tropecoes-trabalho-portugal/)
+- [Investir em Segurança no Trabalho: Despesa ou Lucro Inteligente?](https://www.medisigma.pt/blog/investir-sst-lucro-empresas/)
+- [Tipos de Extintores e Classes de Fogo em Portugal: Guia Completo](https://www.medisigma.pt/blog/tipos-extintores-classes-fogo-portugal/)
+- [Simulacros de Emergência em Portugal: Como Preparar a Sua Equipa](https://www.medisigma.pt/blog/simulacros-de-emergencia-em-portugal-guia-completo/)
+- [4 Avaliações de Segurança no Trabalho que Podem Ser Necessárias na Sua Empresa](https://www.medisigma.pt/blog/5-avaliacoes-essenciais-seguranca-trabalho-portugal/)
+- [Plano de Prevenção e Controlo da Legionella: Guia para Empresas](https://www.medisigma.pt/blog/plano-prevencao-controlo-legionella-empresas/)
+- [Bem-vindos ao Blog Medisigma: Guia de Segurança, Saúde e Conformidade](https://www.medisigma.pt/blog/bem-vindos-blog-medisigma/)
+- [Medicina do Trabalho: Exames de Saúde Obrigatórios em Portugal](https://www.medisigma.pt/blog/medicina-trabalho-exames-obrigatorios/)
 
 ## Confiança e informação legal
 

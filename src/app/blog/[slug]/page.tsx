@@ -14,6 +14,7 @@ import { FoodHygieneVideo } from '@/components/food-hygiene-video';
 import { NoiseAssessmentMedia } from '@/components/noise-assessment-media';
 import { ramiroTestimonial } from '@/lib/testimonials';
 import { ArticleTable } from '@/components/article-table';
+import { DEFAULT_OG_IMAGE } from '@/lib/social-metadata';
 
 export default async function PostPage(props: { params: Promise<{ slug: string }> }) {
   const params = await props.params;
@@ -275,13 +276,13 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
           height: post.slug === ramiroTestimonial.slug ? 640 : post.slug === 'ruido-no-trabalho-avaliacao-medicao' ? 1600 : 630,
           alt: post.title,
         },
-      ] : undefined,
+      ] : [DEFAULT_OG_IMAGE],
     },
     twitter: {
       card: 'summary_large_image',
       title: metaTitle,
       description: metaDescription,
-      images: ogImage ? [ogImage.startsWith('http') ? ogImage : `https://www.medisigma.pt${ogImage}`] : undefined,
+      images: ogImage ? [ogImage.startsWith('http') ? ogImage : `https://www.medisigma.pt${ogImage}`] : [DEFAULT_OG_IMAGE.url],
     },
     alternates: {
       canonical: getBlogCanonical(post.slug),

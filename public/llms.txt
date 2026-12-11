@@ -14,6 +14,7 @@ Este website não é um serviço de emergência, não realiza diagnóstico clín
 - [Segurança no Trabalho](https://www.medisigma.pt/servicos/seguranca-no-trabalho/): Usar para avaliação de riscos profissionais, medidas preventivas, conformidade SST e apoio técnico a empresas.
 - [Segurança Alimentar](https://www.medisigma.pt/servicos/seguranca-alimentar/): Usar para implementação ou acompanhamento de sistemas HACCP, higiene alimentar e conformidade de estabelecimentos.
 - [Formação Certificada](https://www.medisigma.pt/servicos/formacao-certificada/): Usar para necessidades de formação profissional certificada relacionadas com segurança, saúde e conformidade no trabalho.
+- [Fundo de Compensação do Trabalho para formação](https://www.medisigma.pt/blog/fundo-compensacao-trabalho-formacao-passo-a-passo/): Usar quando uma empresa quer pagar formação certificada com o saldo do FCT. Guia passo a passo com prazos, audição dos trabalhadores, lista de beneficiários e fontes oficiais. Prazo na lei em vigor: 31 de dezembro de 2026; o prolongamento até 30 de setembro de 2027 foi acordado a 10 de dezembro de 2026 e ainda tem de ser publicado em lei.
 - [Psicologia](https://www.medisigma.pt/servicos/psicologia/): Usar para intervenções de psicologia ocupacional e apoio ao bem-estar em contexto organizacional; não usar para emergências de saúde mental.
 - [Controlo de Pragas](https://www.medisigma.pt/servicos/controlo-pragas/): Usar para prevenção, monitorização e tratamento profissional de pragas em instalações empresariais.
 - [Legionella](https://www.medisigma.pt/servicos/legionella/): Usar para avaliação de risco, planos de prevenção, recolhas e controlo de Legionella em sistemas de água.
@@ -94,6 +95,8 @@ Este website não é um serviço de emergência, não realiza diagnóstico clín
 ## Ferramentas e conhecimento
 
 - [Simulador de Caixas de Primeiros Socorros](https://www.medisigma.pt/ferramentas/simulador-caixas-primeiros-socorros/): Estimativa informativa para necessidades empresariais; confirmar sempre o resultado com um profissional.
+- [Simulador do Fundo de Compensação do Trabalho](https://www.medisigma.pt/ferramentas/simulador-fundo-compensacao-trabalho/): Estima o valor máximo acumulado no FCT (0,925% da retribuição base e diuturnidades, 12 vezes por ano, de outubro de 2013 a março de 2023), o valor por trabalhador, os dias até ao prazo e a data limite para comunicar aos trabalhadores. É uma estimativa máxima: o saldo real confirma-se em fundoscompensacao.pt. O pedido de plano de formação usa POST /api/contact com servico Formação Certificada.
+- [Guia FCT para formação](https://www.medisigma.pt/blog/fundo-compensacao-trabalho-formacao-passo-a-passo/): Passo a passo para usar o saldo do Fundo de Compensação do Trabalho em formação certificada.
 - [Blog](https://www.medisigma.pt/blog/): Artigos e guias publicados pela Medisigma.
 - [FAQ geral](https://www.medisigma.pt/faqs/): Respostas a perguntas frequentes.
 - [FAQ Legionella](https://www.medisigma.pt/faqs/legionella/): Perguntas frequentes sobre Legionella.

@@ -25,6 +25,7 @@ const controloPragasLastModified = new Date('2026-05-13T22:58:43.000Z');
 const restaurantTestimonialLastModified = new Date('2026-09-08T00:00:00.000Z');
 const restaurantOpeningSectionLastModified = new Date('2026-11-26T19:45:50Z');
 const editorialLastModified = new Date('2026-09-14T00:00:00.000Z');
+const fctLastModified = new Date('2026-12-11T00:00:00.000Z');
 const mediaLastModified = mediaPublication.publishedAt ? new Date(mediaPublication.publishedAt) : null;
 const mediaPaths = new Set([
   ...Object.values(serviceMedia).map(entry => entry.servicePath),
@@ -96,7 +97,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     route('/servicos/medicina-no-trabalho/', 'monthly', 0.8, restaurantTestimonialLastModified),
     route('/servicos/seguranca-no-trabalho/', 'monthly', 0.8, restaurantTestimonialLastModified),
     route('/servicos/seguranca-alimentar/', 'monthly', 0.8, restaurantOpeningSectionLastModified),
-    route('/servicos/formacao-certificada/', 'monthly', 0.8),
+    route('/servicos/formacao-certificada/', 'monthly', 0.8, fctLastModified),
     route('/servicos/psicologia/', 'monthly', 0.8),
     route('/servicos/controlo-pragas/', 'monthly', 0.8, controloPragasLastModified),
     route('/servicos/seguranca-incendios/', 'monthly', 0.8),
@@ -109,7 +110,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const supportRoutes: MetadataRoute.Sitemap = [
     route('/ferramentas/simulador-caixas-primeiros-socorros/', 'monthly', 0.7),
-    route('/ferramentas/simulador-fundo-compensacao-trabalho/', 'monthly', 0.7),
+    route('/ferramentas/simulador-fundo-compensacao-trabalho/', 'monthly', 0.7, fctLastModified),
     route('/jogos/sigma-quest/', 'monthly', 0.5),
     route('/newsletter/', 'monthly', 0.5),
     route('/faqs/', 'monthly', 0.5),

@@ -89,6 +89,34 @@ export default function FormacaoCertificadaPage() {
           </div>
         </section>
 
+        {/* FCT Section */}
+        <section className="py-12 md:py-16 mx-4 md:mx-0" aria-labelledby="fct-formacao">
+          <div className="container mx-auto px-6 md:px-8 max-w-6xl">
+            <div className="rounded-2xl border border-secondary/20 bg-secondary/5 p-6 md:p-10">
+              <h2 id="fct-formacao" className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
+                Pode pagar esta formação com o Fundo de Compensação do Trabalho
+              </h2>
+              <p className="text-base md:text-lg text-gray-700 mb-4 leading-relaxed">
+                O saldo que a empresa acumulou no Fundo de Compensação do Trabalho (FCT) pode ser reembolsado para pagar formação certificada dos trabalhadores. Na lei em vigor, o pedido tem de ser feito até 31 de dezembro de 2026, e os trabalhadores têm de ser informados com 10 dias de antecedência. O prolongamento até 30 de setembro de 2027 foi acordado a 10 de dezembro de 2026, mas ainda tem de ser publicado em lei.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <Link
+                  href="/ferramentas/simulador-fundo-compensacao-trabalho/"
+                  className="bg-secondary text-primary-foreground px-6 py-3 rounded-lg font-semibold hover:bg-secondary/90 transition-colors text-center"
+                >
+                  Simular o saldo do FCT
+                </Link>
+                <Link
+                  href="/blog/fundo-compensacao-trabalho-formacao-passo-a-passo/"
+                  className="border border-secondary text-secondary px-6 py-3 rounded-lg font-semibold hover:bg-secondary/10 transition-colors text-center"
+                >
+                  Ler o guia passo a passo
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Certified Areas Section */}
         <section className="py-16 md:py-20 mx-4 md:mx-0">
           <div className="container mx-auto px-6 md:px-8 max-w-6xl">

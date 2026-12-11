@@ -4,6 +4,7 @@ import { COPY, PAGE_METADATA } from "./copy";
 
 const CANONICAL_URL =
   "https://www.medisigma.pt/ferramentas/simulador-fundo-compensacao-trabalho/";
+const SHARE_IMAGE = "https://www.medisigma.pt/images/uploads/servicos/formacao-1.jpg";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_METADATA.title },
@@ -15,6 +16,19 @@ export const metadata: Metadata = {
     description: PAGE_METADATA.description,
     type: "website",
     locale: "pt_PT",
+    url: CANONICAL_URL,
+    images: [
+      {
+        url: SHARE_IMAGE,
+        alt: "Formação certificada da Medisigma numa empresa",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: PAGE_METADATA.title,
+    description: PAGE_METADATA.description,
+    images: [SHARE_IMAGE],
   },
   robots: {
     index: true,
@@ -34,6 +48,10 @@ const jsonLd = {
       url: CANONICAL_URL,
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web",
+      inLanguage: "pt-PT",
+      isAccessibleForFree: true,
+      image: SHARE_IMAGE,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
       description: PAGE_METADATA.description,
       provider: {
         "@type": "Organization",

@@ -3,7 +3,7 @@ import { FCT_PORTAL_URL } from "@/lib/simulador-fct";
 export const PAGE_METADATA = {
   title: "Simulador do Fundo de Compensação do Trabalho (FCT) | Medisigma",
   description:
-    "Estime quanto pode ter no Fundo de Compensação do Trabalho, veja os dias até ao prazo e a data limite para comunicar aos trabalhadores, e peça um plano de formação certificada.",
+    "Estime o saldo do Fundo de Compensação do Trabalho, os dias até ao prazo e quando avisar os trabalhadores. Use-o em formação certificada.",
 };
 
 export const COPY = {

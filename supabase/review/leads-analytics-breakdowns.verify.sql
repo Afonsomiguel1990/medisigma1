@@ -36,6 +36,7 @@ begin
   assert web.record_contact_click(v_input)->>'status' = 'accepted', 'First click accepted';
   assert web.record_contact_click(v_input)->>'status' = 'duplicate', 'Duplicate click ignored';
   assert web.record_contact_click(v_input || jsonb_build_object('payloadHash',repeat('d',64)))->>'status' = 'conflict', 'Changed click conflicts';
+  assert (select trust_class from web.contact_click_events where event_id=v_id) = 'untrusted_public', 'Public click must remain untrusted telemetry';
   assert (select count(*) from public.phone_clicks c join web.contact_click_events e on e.legacy_id=c.id where e.event_id=v_id) = 1, 'One legacy click';
   v_input := jsonb_build_object('submissionId',gen_random_uuid(),'payloadHash',repeat('e',64),'leadKind','resource_request',
     'resourceId','preparacao-exames','serviceKey','resource-only-verification',
@@ -45,7 +46,8 @@ begin
   v_receipt := web.get_lead_analytics(now()-interval '1 minute',now()+interval '1 minute');
   assert not exists (select 1 from jsonb_array_elements(v_receipt->'byService') g where g->>'key'='resource-only-verification'), 'Resource must not enter service breakdown';
   assert exists (select 1 from jsonb_array_elements(v_receipt->'resourcesByResource') g where g->>'key'='preparacao-exames' and (g->>'count')::int >= 1), 'Resource must enter resource breakdown';
-  assert exists (select 1 from jsonb_array_elements(v_receipt->'clicksByPage') g where g->>'key'='/test' and (g->>'count')::int >= 1), 'Click must enter page breakdown';
+  assert not (v_receipt ? 'clicks'), 'Untrusted click must not enter operational totals';
+  assert exists (select 1 from jsonb_array_elements(v_receipt->'untrustedContactTelemetry'->'byPage') g where g->>'key'='/test' and (g->>'count')::int >= 1), 'Click must remain in the untrusted telemetry breakdown';
 end;
 $$;
 rollback;

@@ -22,7 +22,7 @@ export function createContactClickHandler(channel: 'phone' | 'email' | 'whatsapp
       const serviceKey = typeof body.service_key === 'string' && /^[a-z0-9-]{1,120}$/.test(body.service_key) ? body.service_key : undefined;
       const attribution = sanitizeAttribution(body.attribution);
       const payloadHash = createHash('sha256').update(JSON.stringify({ channel, path, serviceKey })).digest('hex');
-      const receipt = await (repository || createLeadRepository()).recordContactClick({ eventId: body.event_id.toLowerCase(), payloadHash, channel, pagina: path, url: path, serviceKey, attribution });
+      const receipt = await (repository || createLeadRepository()).recordContactClick({ eventId: body.event_id.toLowerCase(), payloadHash, trustClass: 'untrusted_public', channel, pagina: path, url: path, serviceKey, attribution });
       return NextResponse.json({ success: receipt.status !== 'conflict', event_id: receipt.eventId, duplicate: receipt.status === 'duplicate' }, { status: receipt.status === 'conflict' ? 409 : 200 });
     } catch (error) { return NextResponse.json({ error: error instanceof HttpError ? error.message : 'Não foi possível registar o evento.' }, { status: error instanceof HttpError ? error.status : 500 }); }
   };

@@ -28,6 +28,7 @@ create table web.contact_click_events (
   event_id uuid primary key,
   legacy_id uuid unique,
   payload_hash text not null check (payload_hash ~ '^[a-f0-9]{64}$'),
+  trust_class text not null default 'untrusted_public' check (trust_class = 'untrusted_public'),
   channel text not null check (channel in ('phone','email','whatsapp')),
   created_at timestamptz not null default now(),
   page text not null,
@@ -35,6 +36,7 @@ create table web.contact_click_events (
   company_sector text,
   attribution jsonb not null default '{}'::jsonb check (jsonb_typeof(attribution) = 'object')
 );
+comment on table web.contact_click_events is 'Untrusted public contact telemetry. Rows do not prove a browser click or completed contact.';
 create index contact_click_events_created_at_idx on web.contact_click_events(created_at);
 alter table web.contact_click_events enable row level security;
 revoke all on web.contact_click_events from public, anon, authenticated;
@@ -101,8 +103,8 @@ begin
   if found then
     return jsonb_build_object('status', case when v_hash = p_input->>'payloadHash' then 'duplicate' else 'conflict' end,'eventId',v_id);
   end if;
-  insert into web.contact_click_events(event_id,payload_hash,channel,page,service_key,company_sector,attribution)
-  values(v_id,p_input->>'payloadHash',p_input->>'channel',coalesce(nullif(regexp_replace(split_part(split_part(p_input->>'url','?',1),'#',1),'^https?://[^/]+',''),''),'/'),p_input->>'serviceKey',p_input->>'companySector',coalesce(p_input->'attribution','{}'::jsonb));
+  insert into web.contact_click_events(event_id,payload_hash,trust_class,channel,page,service_key,company_sector,attribution)
+  values(v_id,p_input->>'payloadHash','untrusted_public',p_input->>'channel',coalesce(nullif(regexp_replace(split_part(split_part(p_input->>'url','?',1),'#',1),'^https?://[^/]+',''),''),'/'),p_input->>'serviceKey',p_input->>'companySector',coalesce(p_input->'attribution','{}'::jsonb));
   case p_input->>'channel'
     when 'phone' then insert into public.phone_clicks(pagina,url) values(p_input->>'pagina',p_input->>'url') returning id into v_legacy;
     when 'email' then insert into public.email_clicks(pagina,url) values(p_input->>'pagina',p_input->>'url') returning id into v_legacy;
@@ -110,7 +112,7 @@ begin
     else raise exception 'Invalid channel';
   end case;
   update web.contact_click_events set legacy_id = v_legacy where event_id = v_id;
-  return jsonb_build_object('status','accepted','eventId',v_id);
+  return jsonb_build_object('status','accepted','eventId',v_id,'trustClass','untrusted_public');
 end;
 $$;
 
@@ -122,12 +124,12 @@ begin
     raise exception 'Invalid analytics interval';
   end if;
   with leads as (select * from web.lead_submissions where created_at >= p_from and created_at < p_to),
-  clicks as (select * from web.contact_click_events where created_at >= p_from and created_at < p_to)
+  untrusted_clicks as (select * from web.contact_click_events where trust_class = 'untrusted_public' and created_at >= p_from and created_at < p_to)
   select jsonb_build_object(
+    'measurementVersion',3,
     'submissions',(select count(*) from leads),
     'serviceRequests',(select count(*) from leads where lead_kind = 'service_request'),
     'resourceRequests',(select count(*) from leads where lead_kind = 'resource_request'),
-    'clicks',(select count(*) from clicks),
     'byService',(select coalesce(jsonb_agg(to_jsonb(g)),'[]') from (select coalesce(service_key,'unknown') as key,count(*) as count from leads group by 1 order by 2 desc,1) g),
     'bySector',(select coalesce(jsonb_agg(to_jsonb(g)),'[]') from (select coalesce(company_sector,'unknown') as key,count(*) as count from leads group by 1 order by 2 desc,1) g),
     'bySource',(select coalesce(jsonb_agg(to_jsonb(g)),'[]') from (select coalesce(attribution->>'source','unknown') as key,count(*) as count from leads group by 1 order by 2 desc,1) g),
@@ -137,9 +139,12 @@ begin
     'attributionStatus',(select coalesce(jsonb_agg(to_jsonb(g)),'[]') from (select coalesce(attribution->>'status','unknown') as key,count(*) as count from leads group by 1 order by 2 desc,1) g),
     'assistedArticles',(select coalesce(jsonb_agg(to_jsonb(g)),'[]') from (select article as key,count(distinct submission_id) as count from leads cross join lateral jsonb_array_elements_text(case when jsonb_typeof(attribution->'assisted_article_paths') = 'array' then attribution->'assisted_article_paths' else '[]'::jsonb end) article group by 1 order by 2 desc,1) g),
     'legacyUnattributed',jsonb_build_object(
-      'contacts',(select count(*) from web.contacts c where c.created_at >= p_from and c.created_at < p_to and not exists(select 1 from web.lead_submissions l where l.contact_id = c.id)),
-      'clicks',(select count(*) from (select id,created_at,'phone' channel from public.phone_clicks union all select id,created_at,'email' from public.email_clicks union all select id,created_at,'whatsapp' from public.whatsapp_clicks) c where c.created_at >= p_from and c.created_at < p_to and not exists(select 1 from web.contact_click_events e where e.legacy_id = c.id and e.channel = c.channel))),
-    'clicksByChannel',(select coalesce(jsonb_agg(to_jsonb(g)),'[]') from (select channel as key,count(*) as count from clicks group by 1 order by 2 desc,1) g)
+      'contacts',(select count(*) from web.contacts c where c.created_at >= p_from and c.created_at < p_to and not exists(select 1 from web.lead_submissions l where l.contact_id = c.id))),
+    'untrustedContactTelemetry',jsonb_build_object(
+      'clicks',(select count(*) from untrusted_clicks),
+      'legacyClicks',(select count(*) from (select id,created_at,'phone' channel from public.phone_clicks union all select id,created_at,'email' from public.email_clicks union all select id,created_at,'whatsapp' from public.whatsapp_clicks) c where c.created_at >= p_from and c.created_at < p_to and not exists(select 1 from web.contact_click_events e where e.legacy_id = c.id and e.channel = c.channel)),
+      'byPage',(select coalesce(jsonb_agg(to_jsonb(g)),'[]') from (select page as key,count(*) as count from untrusted_clicks group by 1 order by 2 desc,1) g),
+      'byChannel',(select coalesce(jsonb_agg(to_jsonb(g)),'[]') from (select channel as key,count(*) as count from untrusted_clicks group by 1 order by 2 desc,1) g))
   ) into v_result;
   return v_result;
 end;

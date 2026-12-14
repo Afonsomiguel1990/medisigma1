@@ -5,6 +5,7 @@ export type TechnicalService = {
   key: string; name: string; title: string; description: string; intro: string;
   image: CommercialHeroImage; action: string;
   scopeTitle: string; scope: string[]; deliverables: string[]; preparation: string[];
+  deliverablesTitle?: string; preparationTitle?: string; questionsTitle?: string;
   contactTitle: string; contactText: string;
   questions: { question: string; answer: string }[];
   links: { href: string; label: string }[]; media: ServiceMediaId[];
@@ -12,22 +13,42 @@ export type TechnicalService = {
 
 export const technicalServices = {
   legionella: {
-    key: 'legionella', name: 'Legionella', title: 'Prevenção e controlo de Legionella',
-    description: 'Avaliação de risco, plano de prevenção, análises e acompanhamento de Legionella. Fale com a Medisigma sobre os sistemas de água da sua empresa.',
-    intro: 'Sabe que cuidados precisam os sistemas de água da sua empresa? A Medisigma ajuda a avaliar o risco de Legionella e a organizar o plano de prevenção, as análises e o acompanhamento das instalações.',
+    key: 'legionella', name: 'Legionella', title: 'Plano de prevenção e controlo de Legionella',
+    description: 'A Medisigma avalia o risco de Legionella nas redes de água do seu edifício. Peça uma proposta para preparar ou rever o plano e acompanhar as análises.',
+    intro: 'Quem faz a manutenção do seu edifício precisa de saber o que verificar na rede de água e quando fazê-lo. A Medisigma avalia o risco de Legionella e ajuda a sua equipa a preparar o primeiro plano ou a rever o que já tem.',
     image: { src: '/images/uploads/servicos/legionella-recolher-amostra.png', alt: 'Recolha de uma amostra de água para avaliação de Legionella' },
-    action: 'Pedir apoio para Legionella', scopeTitle: 'Uma prevenção ajustada à sua instalação',
-    scope: ['Começamos pelas redes de água, equipamentos e utilização do edifício. Analisamos também os planos e resultados que já tem.', 'Definimos o plano ou programa aplicável, com procedimentos, responsáveis e pontos de controlo.', 'Preparamos as colheitas e acompanhamos os resultados das análises previstas para a instalação.', 'Apoiamos a aplicação das medidas e a revisão dos procedimentos quando há alterações ou novos resultados.'],
-    deliverables: ['Avaliação das necessidades de prevenção dos sistemas de água.', 'Plano ou programa com os procedimentos e registos necessários.', 'Resultados das análises contratadas e orientação para os passos seguintes.'],
-    preparation: ['A localização e o tipo de instalação, como hotel, indústria, condomínio ou unidade de saúde.', 'Os sistemas de água que conhece, incluindo chuveiros, água quente sanitária ou torres de arrefecimento.', 'Se já existe um plano de prevenção ou se foram feitas análises.'],
-    contactTitle: 'Vamos cuidar da prevenção na sua empresa.',
-    contactText: 'Quer começar um plano ou perceber se o acompanhamento atual é suficiente? Conte-nos como funcionam as suas instalações. A nossa equipa ajuda a definir o apoio de que precisa e responde em até 48 horas úteis.',
-    questions: [
-      { question: 'Posso pedir uma avaliação sem ter um plano anterior?', answer: 'Sim. Podemos começar pelo tipo de instalação e pelos sistemas de água que conhece. A avaliação inicial ajuda a perceber o que é necessário fazer.' },
-      { question: 'As análises substituem o plano de prevenção?', answer: 'As análises permitem acompanhar a situação da instalação. O plano reúne também os procedimentos de manutenção, as medidas de prevenção e os registos de controlo.' },
-      { question: 'Todas as instalações precisam do mesmo acompanhamento?', answer: 'O acompanhamento depende dos sistemas de água e do risco identificado. A proposta define o plano ou programa aplicável, as colheitas, os ensaios e as condições da intervenção.' },
+    action: 'Pedir proposta para prevenção de Legionella',
+    scopeTitle: 'Como avaliamos o risco no seu edifício?',
+    scope: [
+      'Começamos com quem conhece a instalação. Identificamos as redes de água e os equipamentos em uso, como a rede de água quente de um hotel ou as torres de arrefecimento de uma fábrica. Se já tem um plano, registos de manutenção ou análises anteriores, usamos essa informação na avaliação.',
+      'A partir daí, explicamos que sistemas precisam de um plano de prevenção e controlo e quais exigem um programa de manutenção e limpeza. Quando o serviço inclui análises, organizamos as colheitas, entregamos os resultados e explicamos à sua equipa o que fazer a seguir.',
     ],
-    links: [{ href: '/faqs/legionella/', label: 'Perguntas frequentes sobre Legionella' }, { href: '/blog/plano-prevencao-controlo-legionella-empresas/', label: 'O que deve incluir um plano de prevenção de Legionella' }], media: [],
+    deliverablesTitle: 'O que inclui o plano de prevenção de Legionella?',
+    deliverables: [
+      'A descrição dos sistemas de água abrangidos e a avaliação dos riscos identificados em cada um.',
+      'Um programa de manutenção e limpeza que indica quando fazer cada tarefa, quem a executa e quem a verifica.',
+      'Os pontos de controlo, as análises previstas e as medidas a tomar se um resultado exigir intervenção.',
+      'Registos onde a equipa anota, por exemplo, a data de uma intervenção, o equipamento e o nome de quem fez a manutenção.',
+    ],
+    preparationTitle: 'O que precisamos de saber para preparar a proposta?',
+    preparation: [
+      'Em que concelho fica a instalação e como é utilizada, por exemplo, como hotel, condomínio, fábrica ou unidade de saúde.',
+      'Que redes e equipamentos conhece, como chuveiros, circuitos de água quente ou torres de arrefecimento.',
+      'Se procura uma primeira avaliação, a revisão de um plano existente ou apoio com as análises.',
+    ],
+    questionsTitle: 'Dúvidas sobre o plano e as análises',
+    contactTitle: 'Peça uma proposta para a sua instalação',
+    contactText: 'Diga-nos o que motivou o pedido. Se vai abrir um edifício, fez obras na rede de água ou recebeu um resultado que precisa de esclarecer, pode começar por aí. Respondemos em até 48 horas úteis.',
+    questions: [
+      { question: 'Posso pedir uma proposta sem saber que sistemas estão abrangidos?', answer: 'Sim. Para começar, indique o tipo de edifício e os equipamentos que conhece. A nossa equipa ajuda a identificar as redes e os sistemas a avaliar.' },
+      { question: 'Já temos um plano. Quando faz sentido revê-lo?', answer: 'Se fizeram obras na rede, se a utilização do edifício mudou ou se uma análise trouxe um resultado que exige atenção, revemos consigo o plano existente. Verificamos que procedimentos e registos precisam de ser atualizados.' },
+      { question: 'Já tenho resultados de análises. Ainda preciso de um plano?', answer: 'As análises mostram o resultado das amostras recolhidas. A obrigação de ter um plano depende dos sistemas instalados. Quando o plano se aplica, é nele que ficam as tarefas de prevenção, os responsáveis e os procedimentos para atuar perante os resultados.' },
+    ],
+    links: [
+      { href: '/faqs/legionella/', label: 'Perguntas frequentes sobre Legionella' },
+      { href: '/blog/plano-prevencao-controlo-legionella-empresas/', label: 'Guia de prevenção de Legionella para empresas' },
+      { href: 'https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2018-116125843', label: 'Consultar a Lei n.º 52/2018 no Diário da República' },
+    ], media: [],
   },
   radao: {
     key: 'radao', name: 'Radão', title: 'Medição de radão em empresas',

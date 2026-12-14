@@ -25,6 +25,7 @@ const staticLastModified = new Date('2026-05-13T00:00:00.000Z');
 const controloPragasLastModified = new Date('2026-05-13T22:58:43.000Z');
 const restaurantTestimonialLastModified = new Date('2026-09-08T00:00:00.000Z');
 const restaurantOpeningSectionLastModified = new Date('2026-11-26T19:45:50Z');
+const legionellaLastModified = new Date('2026-12-14T00:00:00.000Z');
 const editorialLastModified = new Date('2026-09-14T00:00:00.000Z');
 const fctLastModified = new Date('2026-12-11T00:00:00.000Z');
 const mediaLastModified = mediaPublication.publishedAt ? new Date(mediaPublication.publishedAt) : null;
@@ -102,7 +103,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     route('/servicos/psicologia/', 'monthly', 0.8),
     route('/servicos/controlo-pragas/', 'monthly', 0.8, controloPragasLastModified),
     route('/servicos/seguranca-incendios/', 'monthly', 0.8),
-    route('/servicos/legionella/', 'monthly', 0.8),
+    route('/servicos/legionella/', 'monthly', 0.8, legionellaLastModified),
     route('/servicos/ruido-ocupacional/', 'monthly', 0.8),
     route('/servicos/medicina-desportiva/', 'monthly', 0.8),
     route('/servicos/nutricao/', 'monthly', 0.8),

@@ -3,6 +3,7 @@
 import { setAnalyticsConsent } from "@/lib/analytics/client";
 import { useEffect } from "react";
 import "vanilla-cookieconsent/dist/cookieconsent.css";
+import "./cookie-consent.css";
 import * as CookieConsent from "vanilla-cookieconsent";
 
 export const CookieConsentComponent = () => {
@@ -53,9 +54,9 @@ export const CookieConsentComponent = () => {
         translations: {
           pt: {
             consentModal: {
-              title: "Este site utiliza cookies",
+              title: "Cookies neste site",
               description:
-                'Utilizamos cookies para personalizar conteúdo, fornecer funcionalidades de redes sociais e analisar o nosso tráfego. Ao clicar em "Aceitar", concorda com a nossa <a href="/politica-de-privacidade" target="_blank">Política de Privacidade</a> e <a href="/cookies" target="_blank">Política de Cookies</a>.',
+                'Com a sua autorização, usamos cookies para analisar visitas e mostrar vídeos do Facebook e do Instagram. <a href="/politica-de-privacidade/" target="_blank" rel="noopener">Privacidade</a> · <a href="/cookies/" target="_blank" rel="noopener">Cookies</a>',
               acceptAllBtn: "Aceitar todos",
               acceptNecessaryBtn: "Rejeitar todos",
               showPreferencesBtn: "Gerir preferências",

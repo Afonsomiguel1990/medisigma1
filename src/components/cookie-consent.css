@@ -1,0 +1,31 @@
+@media screen and (max-width: 640px) {
+  #cc-main .cm-wrapper {
+    --cc-modal-transition-duration: 0s;
+  }
+
+  #cc-main .cm .cm__title + .cm__desc {
+    margin-top: 0.5rem;
+    padding-bottom: 0.75rem;
+  }
+
+  #cc-main .cm .cm__btns {
+    padding-block: 0.75rem;
+  }
+
+  /* The library stacks all buttons on mobile with !important. */
+  #cc-main .cm .cm__btn-group:first-child {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  #cc-main .cm .cm__btn-group:first-child .cm__btn {
+    margin: 0 !important;
+    padding-inline: 0.375rem;
+    overflow-wrap: anywhere;
+  }
+
+  #cc-main .cm .cm__btn {
+    min-height: 44px;
+  }
+}

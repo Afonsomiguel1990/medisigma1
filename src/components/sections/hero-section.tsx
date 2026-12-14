@@ -1,12 +1,14 @@
 import { siteConfig } from "@/lib/config";
 import Link from "next/link";
 import { HeroVideoDialog } from "@/components/ui/hero-video-dialog";
+import { WinterSnow } from "@/components/winter/winter-snow";
 
 export function HeroSection() {
   const { hero } = siteConfig;
 
   return (
     <section id="hero" className="w-full relative">
+      <WinterSnow />
       {/* Seção principal com fundo azul */}
       <div className="relative flex flex-col items-center w-full px-6">
         <div className="absolute inset-0">

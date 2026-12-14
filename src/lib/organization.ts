@@ -1,3 +1,4 @@
+import type { VALID_SERVICE_SLUGS } from "@/lib/public-routes";
 import { siteConfig } from "@/lib/site";
 
 export const MEDISIGMA = {
@@ -19,6 +20,16 @@ export const MEDISIGMA = {
 export const MEDISIGMA_POSTAL_ADDRESS = `${MEDISIGMA.streetAddress}, ${MEDISIGMA.postalCode} ${MEDISIGMA.addressLocality}`;
 
 export const organizationId = `${siteConfig.url}#organization`;
+export function serviceIdentity(slug: (typeof VALID_SERVICE_SLUGS)[number]) {
+  const url = `${siteConfig.url}servicos/${slug}/`;
+  return {
+    "@type": "Service",
+    "@id": `${url}#service`,
+    url,
+    provider: { "@id": organizationId },
+  };
+}
+
 const websiteId = `${siteConfig.url}#website`;
 
 const organizationDescription = "O Grupo Medisigma, com sede em Abrantes, presta serviços de saúde e segurança no trabalho a empresas em todo o país.";

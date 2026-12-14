@@ -1,3 +1,4 @@
+import { serviceIdentity } from "@/lib/organization";
 import React from 'react';
 import { Metadata } from 'next';
 import { BrainCircuit, HeartHandshake, Users, Smile, ShieldCheck, TrendingUp, CheckCircle } from 'lucide-react';
@@ -17,13 +18,8 @@ export const metadata: Metadata = {
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Service',
+  ...serviceIdentity("psicologia"),
   'name': 'Psicologia e Bem-Estar no Trabalho',
-  'provider': {
-    '@type': 'Organization',
-    'name': 'MediSigma',
-    'url': 'https://www.medisigma.pt',
-  },
   'serviceType': 'Psicologia Ocupacional',
   'description': 'Serviços de psicologia para promover a saúde mental, o bem-estar e a produtividade no ambiente de trabalho.',
 };
@@ -63,7 +59,7 @@ export default function PsicologiaPage() {
                 </div>
               </div>
               <div className="text-center">
-                <Image src="/images/uploads/Generated Image December 11, 2025 - 3_35PM.jpeg" alt="Psicologia no Trabalho" width={500} height={500} className="max-w-full h-auto rounded-lg shadow-lg" />
+                <Image src="/images/uploads/Generated Image December 11, 2025 - 3_35PM.jpeg" alt="Psicologia no Trabalho" width={500} height={273} sizes="(max-width: 767px) calc(100vw - 80px), (max-width: 1023px) calc(100vw - 128px), 552px" priority fetchPriority="high" className="max-w-full h-auto rounded-lg shadow-lg" />
               </div>
             </div>
           </div>

@@ -22,56 +22,56 @@ export function ServicesShowcase() {
             title: "Medicina no Trabalho",
             description: "Exames obrigatórios e acompanhamento da saúde dos colaboradores.",
             icon: Stethoscope,
-            href: "/servicos/medicina-no-trabalho"
+            href: "/servicos/medicina-no-trabalho/"
         },
         {
             id: 2,
             title: "Segurança no Trabalho",
             description: "Medidas de prevenção de acidentes, formação e auditorias.",
             icon: Shield,
-            href: "/servicos/seguranca-no-trabalho"
+            href: "/servicos/seguranca-no-trabalho/"
         },
         {
             id: 3,
             title: "Segurança Alimentar",
             description: "Controlo HACCP e análises laboratoriais.",
             icon: Utensils,
-            href: "/servicos/seguranca-alimentar"
+            href: "/servicos/seguranca-alimentar/"
         },
         {
             id: 4,
             title: "Formação Certificada",
             description: "Cursos profissionais certificados em diversas áreas.",
             icon: GraduationCap,
-            href: "/servicos/formacao-certificada"
+            href: "/servicos/formacao-certificada/"
         },
         {
             id: 5,
             title: "Psicologia",
             description: "Programas de saúde mental 360°, redução de absentismo.",
             icon: Brain,
-            href: "/servicos/psicologia"
+            href: "/servicos/psicologia/"
         },
         {
             id: 6,
             title: "Controlo de Pragas",
             description: "Soluções integradas de gestão de pragas.",
             icon: Bug,
-            href: "/servicos/controlo-pragas"
+            href: "/servicos/controlo-pragas/"
         },
         {
             id: 7,
             title: "Segurança Contra Incêndios",
             description: "Sistemas certificados, manutenção preventiva.",
             icon: Flame,
-            href: "/servicos/seguranca-incendios"
+            href: "/servicos/seguranca-incendios/"
         },
         {
             id: 8,
             title: "Legionella",
             description: "Prevenção e controlo em sistemas de água.",
             icon: Droplets,
-            href: "/servicos/legionella"
+            href: "/servicos/legionella/"
         }
     ];
 

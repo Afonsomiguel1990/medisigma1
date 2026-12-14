@@ -1,5 +1,6 @@
+import { serviceIdentity } from "@/lib/organization";
+import Image from "next/image";
 import { ServiceMediaSection } from "@/components/service-media/section";
-import Link from 'next/link';
 import React from 'react';
 import { Metadata } from 'next';
 import { ShieldCheck, FileText, Users, Zap, DoorOpen, DraftingCompass, CheckCircle, Calendar, RefreshCw } from 'lucide-react';
@@ -27,13 +28,8 @@ export const metadata: Metadata = {
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Service',
+  ...serviceIdentity("seguranca-incendios"),
   'name': 'Segurança Contra Incêndios em Edifícios (SCIE)',
-  'provider': {
-    '@type': 'Organization',
-    'name': 'MediSigma',
-    'url': 'https://www.medisigma.pt',
-  },
   'serviceType': 'Segurança Contra Incêndios',
   'description': 'Serviços completos de SCIE, incluindo Medidas de Autoproteção, Projetos de Segurança, e comércio e manutenção de extintores de acordo com a legislação em vigor.',
   'hasOfferCatalog': {
@@ -91,14 +87,15 @@ export default function SegurancaIncendiosPage() {
                 </div>
               </div>
               <div className="lg:text-right">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image
                   src="/images/uploads/servicos/verificar-extintor.png"
                   alt="Técnico verificando extintores de segurança contra incêndios"
                   width={600}
-                  height={400}
+                  height={327}
+                  sizes="(max-width: 767px) calc(100vw - 80px), (max-width: 1023px) calc(100vw - 128px), 552px"
+                  priority
+                  fetchPriority="high"
                   className="rounded-xl shadow-2xl"
-                  loading="eager"
                 />
               </div>
             </div>
@@ -143,12 +140,12 @@ export default function SegurancaIncendiosPage() {
                 </div>
               </div>
               <div>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image
                   src="/images/uploads/servicos/projecto-autoprotecao.png"
                   alt="Técnico desenvolvendo projeto de segurança contra incêndios"
                   width={500}
-                  height={400}
+                  height={273}
+                  sizes="(max-width: 580px) calc(100vw - 80px), 500px"
                   className="rounded-xl shadow-lg"
                   loading="lazy"
                 />
@@ -195,12 +192,12 @@ export default function SegurancaIncendiosPage() {
           <div className="container mx-auto px-6 max-w-6xl">
             <div className="grid md:grid-cols-2 gap-12 items-center">
               <div>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image
                   src="/images/uploads/servicos/extintor-manutencao.png"
                   alt="Extintores de incêndio em manutenção técnica especializada"
                   width={500}
-                  height={400}
+                  height={273}
+                  sizes="(max-width: 580px) calc(100vw - 80px), 500px"
                   className="rounded-xl shadow-lg"
                   loading="lazy"
                 />

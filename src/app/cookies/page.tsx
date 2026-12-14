@@ -89,7 +89,7 @@ export default function PoliticaDeCookiesPage() {
 
         <h2 className="text-2xl font-semibold mt-6 mb-4">Contacte-nos</h2>
         <p>
-          Se tiver alguma dúvida sobre esta Política de Cookies, pode contactar-nos através do nosso <a href="/contact">formulário de contacto</a>.
+          Se tiver alguma dúvida sobre esta Política de Cookies, pode contactar-nos através do nosso <a href="/contact/">formulário de contacto</a>.
         </p>
 
       </div>

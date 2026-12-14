@@ -1,3 +1,5 @@
+import { serviceIdentity } from "@/lib/organization";
+import Image from "next/image";
 import React from "react";
 import { Metadata } from "next";
 import { Calendar, CheckCircle, Activity, Eye, Heart, Zap, UserCheck, Clipboard, Microscope, Headphones } from 'lucide-react'
@@ -31,15 +33,9 @@ export const metadata: Metadata = {
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "MedicalBusiness",
+  ...serviceIdentity("medicina-no-trabalho"),
   "name": "MediSigma - Medicina no Trabalho",
   "description": "Serviços especializados de Medicina no Trabalho e exames médicos ocupacionais",
-  "url": "https://www.medisigma.pt/servicos/medicina-no-trabalho",
-  "medicalSpecialty": "Occupational Medicine",
-  "address": {
-    "@type": "PostalAddress",
-    "addressCountry": "PT"
-  },
   "serviceType": [
     "Exames Médicos Admissionais",
     "Exames Médicos Periódicos",
@@ -81,12 +77,14 @@ export default function MedicinaNoTrabalhoPage() {
                 </div>
               </div>
               <div className="flex justify-center">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image
                   src="/images/uploads/servicos/medicina-trabalho-hero.png"
                   alt="Médico realizando exame médico no trabalho"
                   width={500}
-                  height={400}
+                  height={273}
+                  sizes="(max-width: 580px) calc(100vw - 80px), 500px"
+                  priority
+                  fetchPriority="high"
                   className="rounded-lg shadow-xl"
                 />
               </div>
@@ -377,7 +375,7 @@ export default function MedicinaNoTrabalhoPage() {
                 </h2>
                 <p className="text-base md:text-lg text-gray-700 mb-6 leading-relaxed">
                   Investir na saúde ocupacional é fundamental para o sucesso e sustentabilidade
-                  de qualquer empresa. Um serviço de medicina do trabalho eficaz, em conjunto com a <Link href="/servicos/seguranca-no-trabalho" className="text-secondary font-semibold hover:underline">Segurança no Trabalho</Link>, oferece inúmeros benefícios.
+                  de qualquer empresa. Um serviço de medicina do trabalho eficaz, em conjunto com a <Link href="/servicos/seguranca-no-trabalho/" className="text-secondary font-semibold hover:underline">Segurança no Trabalho</Link>, oferece inúmeros benefícios.
                 </p>
                 <div className="space-y-6">
                   <div className="flex items-start space-x-4">

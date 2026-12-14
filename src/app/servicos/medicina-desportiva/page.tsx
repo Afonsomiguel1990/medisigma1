@@ -1,3 +1,4 @@
+import { serviceIdentity } from "@/lib/organization";
 import { ServiceMediaSection } from "@/components/service-media/section";
 import React from 'react';
 import { Metadata } from 'next';
@@ -18,13 +19,8 @@ export const metadata: Metadata = {
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Service',
+  ...serviceIdentity("medicina-desportiva"),
   'name': 'Medicina Desportiva',
-  'provider': {
-    '@type': 'Organization',
-    'name': 'MediSigma',
-    'url': 'https://www.medisigma.pt',
-  },
   'serviceType': 'Medicina Desportiva',
   'description': 'Serviços de Medicina Desportiva para atletas e clubes, focados na prevenção, diagnóstico e tratamento de lesões, e otimização da performance.',
 };
@@ -63,7 +59,7 @@ export default function MedicinaDesportivaPage() {
               </div>
               <div className="text-center">
                 {/* Imagem Placeholder - substituir pela imagem correta */}
-                <Image src="/images/uploads/Design sem nome (20).jpg" alt="Medicina Desportiva" width={500} height={500} className="max-w-full h-auto rounded-lg shadow-lg" />
+                <Image src="/images/uploads/Design sem nome (20).jpg" alt="Medicina Desportiva" width={500} height={281} sizes="(max-width: 767px) calc(100vw - 80px), (max-width: 1023px) calc(100vw - 128px), 552px" priority fetchPriority="high" className="max-w-full h-auto rounded-lg shadow-lg" />
               </div>
             </div>
           </div>

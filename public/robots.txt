@@ -6,4 +6,4 @@ Disallow: /cv/
 Disallow: /api/cv/
 
 Sitemap: https://www.medisigma.pt/sitemap.xml
-LLMs: https://www.medisigma.pt/llms.txt
+# LLMs: https://www.medisigma.pt/llms.txt

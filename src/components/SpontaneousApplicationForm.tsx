@@ -357,7 +357,7 @@ export default function SpontaneousApplicationForm({ jobs = [], preSelectedJobId
 
         <p className="text-xs text-gray-500 text-center">
           * Campos obrigatórios. Os seus dados serão tratados com confidencialidade conforme a nossa{' '}
-          <a href="/politica-de-privacidade" className="text-secondary hover:underline">
+          <a href="/politica-de-privacidade/" className="text-secondary hover:underline">
             Política de Privacidade
           </a>.
         </p>

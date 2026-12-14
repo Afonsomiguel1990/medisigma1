@@ -111,7 +111,7 @@ export default async function PostPage(props: { params: Promise<{ slug: string }
                 <span className="mx-2">/</span>
               </li>
               <li>
-                <Link href="/blog" className="hover:text-gray-900">
+                <Link href="/blog/" className="hover:text-gray-900">
                   Blog
                 </Link>
               </li>

@@ -1,3 +1,4 @@
+import { serviceIdentity } from "@/lib/organization";
 import { ServiceRequestGuide } from '@/components/service-request-guide';
 import { ServiceMediaSection } from "@/components/service-media/section";
 import Image from 'next/image'
@@ -32,10 +33,9 @@ export const metadata: Metadata = {
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
+  ...serviceIdentity("seguranca-alimentar"),
   "name": "MediSigma - Segurança Alimentar",
   "description": "Serviços especializados de Segurança Alimentar com implementação de sistemas HACCP",
-  "url": "https://www.medisigma.pt/servicos/seguranca-alimentar",
   "serviceType": [
     "Implementação HACCP",
     "Auditorias Alimentares",
@@ -44,10 +44,6 @@ const jsonLd = {
     "Consultoria Alimentar"
   ],
   "areaServed": "Portugal",
-  "address": {
-    "@type": "PostalAddress",
-    "addressCountry": "PT"
-  }
 };
 
 export default function SegurancaAlimentarPage() {
@@ -87,9 +83,11 @@ export default function SegurancaAlimentarPage() {
                   src="/images/uploads/servicos/seguranca-alimentar-hero.png"
                   alt="Laboratório de segurança alimentar e controlo de qualidade"
                   width={500}
-                  height={400}
-                  className="rounded-lg shadow-xl"
+                  height={273}
+                  sizes="(max-width: 580px) calc(100vw - 80px), 500px"
                   priority
+                  fetchPriority="high"
+                  className="rounded-lg shadow-xl"
                 />
               </div>
             </div>
@@ -235,8 +233,8 @@ export default function SegurancaAlimentarPage() {
               <p className="text-base md:text-lg text-gray-600 max-w-3xl mx-auto">
                 Implementar um sistema HACCP robusto não só garante a conformidade legal,
                 mas também protege a sua marca e a saúde dos seus consumidores. Para uma proteção completa,
-                é crucial integrar este sistema com uma <Link href="/servicos/formacao-certificada" className="text-secondary font-semibold hover:underline">Formação Certificada</Link> contínua
-                e um plano de <Link href="/servicos/controlo-pragas" className="text-secondary font-semibold hover:underline">Controlo de Pragas</Link> eficaz.
+                é crucial integrar este sistema com uma <Link href="/servicos/formacao-certificada/" className="text-secondary font-semibold hover:underline">Formação Certificada</Link> contínua
+                e um plano de <Link href="/servicos/controlo-pragas/" className="text-secondary font-semibold hover:underline">Controlo de Pragas</Link> eficaz.
               </p>
             </div>
 

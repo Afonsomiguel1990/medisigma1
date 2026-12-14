@@ -110,7 +110,7 @@ export default function FAQLegionellaPage() {
                                 <article className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
                                     <h3 className="text-xl font-semibold text-gray-900 mb-3">Qual é a legislação em vigor em Portugal sobre a Legionella?</h3>
                                     <p className="text-gray-700 leading-relaxed">
-                                        A <Link href="/servicos/legionella" className="text-secondary hover:underline font-medium">Lei n.º 52/2018</Link> regula a prevenção e controlo da doença em Portugal, aplicada a edifícios públicos e privados, sendo complementada pelos critérios técnicos da Portaria n.º 25/2021.
+                                        A <Link href="/servicos/legionella/" className="text-secondary hover:underline font-medium">Lei n.º 52/2018</Link> regula a prevenção e controlo da doença em Portugal, aplicada a edifícios públicos e privados, sendo complementada pelos critérios técnicos da Portaria n.º 25/2021.
                                     </p>
                                 </article>
 

@@ -46,6 +46,7 @@ export default function RelatedArticles({ currentSlug, allArticles }: RelatedArt
                     alt={article.title}
                     width={500}
                     height={281}
+                    sizes="(max-width: 767px) 90vw, 384px"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                 </div>
@@ -88,7 +89,7 @@ export default function RelatedArticles({ currentSlug, allArticles }: RelatedArt
         {/* Link para ver todos os artigos */}
         <div className="text-center mt-10">
           <Link 
-            href="/blog" 
+            href="/blog/"
             className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors duration-300"
           >
             <span>Ver Todos os Artigos</span>

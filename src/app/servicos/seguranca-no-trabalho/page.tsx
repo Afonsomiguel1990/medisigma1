@@ -1,3 +1,4 @@
+import { serviceIdentity } from "@/lib/organization";
 import { ServiceMediaSection } from "@/components/service-media/section";
 import React from "react";
 import Image from "next/image";
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
+  ...serviceIdentity("seguranca-no-trabalho"),
   "name": "MediSigma - Segurança no Trabalho",
   "description": "Serviços especializados de segurança e saúde no trabalho, prevenção de acidentes e avaliação de riscos profissionais",
   "serviceType": [
@@ -83,9 +84,11 @@ export default function SegurancaNoTrabalhoPage() {
                   src="/images/uploads/servicos/seguranca-trabalho-hero.png"
                   alt="Técnico de segurança no trabalho realizando inspeção"
                   width={500}
-                  height={400}
-                  className="rounded-lg shadow-xl"
+                  height={273}
+                  sizes="(max-width: 580px) calc(100vw - 80px), 500px"
                   priority
+                  fetchPriority="high"
+                  className="rounded-lg shadow-xl"
                 />
               </div>
             </div>
@@ -240,7 +243,7 @@ export default function SegurancaNoTrabalhoPage() {
               </h2>
               <p className="text-lg text-gray-600 max-w-3xl mx-auto">
                 Um programa de segurança no trabalho bem estruturado é um investimento estratégico.
-                Para uma abordagem completa, é essencial integrar estes serviços com a <Link href="/servicos/medicina-no-trabalho" className="text-secondary font-semibold hover:underline">Medicina no Trabalho</Link> e a <Link href="/servicos/formacao-certificada" className="text-secondary font-semibold hover:underline">Formação Certificada</Link>,
+                Para uma abordagem completa, é essencial integrar estes serviços com a <Link href="/servicos/medicina-no-trabalho/" className="text-secondary font-semibold hover:underline">Medicina no Trabalho</Link> e a <Link href="/servicos/formacao-certificada/" className="text-secondary font-semibold hover:underline">Formação Certificada</Link>,
                 criando uma cultura de prevenção robusta.
               </p>
             </div>

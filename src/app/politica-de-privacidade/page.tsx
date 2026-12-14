@@ -30,7 +30,7 @@ export default function PoliticaDePrivacidadePage() {
           <li>Nome da empresa</li>
           <li>Qualquer outra informação que decida partilhar connosco.</li>
         </ul>
-        <p>Também recolhemos dados automaticamente através de cookies e tecnologias semelhantes quando navega no nosso site. Para mais informações, consulte a nossa <a href="/cookies">Política de Cookies</a>.</p>
+        <p>Também recolhemos dados automaticamente através de cookies e tecnologias semelhantes quando navega no nosso site. Para mais informações, consulte a nossa <a href="/cookies/">Política de Cookies</a>.</p>
 
         <h2 className="text-2xl font-semibold mt-6 mb-4">2. Como utilizamos os seus dados?</h2>
         <p>Utilizamos os seus dados para os seguintes fins:</p>
@@ -68,7 +68,7 @@ export default function PoliticaDePrivacidadePage() {
           <li><strong>Direito de oposição:</strong> O direito de se opor ao tratamento dos seus dados, em determinadas circunstâncias.</li>
           <li><strong>Direito de não ficar sujeito a decisões automatizadas:</strong> O direito de não ser sujeito a uma decisão tomada exclusivamente com base no tratamento automatizado.</li>
         </ul>
-        <p>Para exercer qualquer um destes direitos, por favor, <a href="/contact">contacte-nos</a>.</p>
+        <p>Para exercer qualquer um destes direitos, por favor, <a href="/contact/">contacte-nos</a>.</p>
 
         <h2 className="text-2xl font-semibold mt-6 mb-4">7. Links para outros sites</h2>
         <p>O nosso site pode conter links para outros sites que não são operados por nós. Se clicar num link de terceiros, será direcionado para o site desse terceiro. Aconselhamos vivamente a rever a Política de Privacidade de todos os sites que visitar. Não temos controlo e não assumimos qualquer responsabilidade pelo conteúdo, políticas de privacidade ou práticas de quaisquer sites ou serviços de terceiros.</p>

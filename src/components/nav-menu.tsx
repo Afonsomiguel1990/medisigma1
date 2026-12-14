@@ -244,7 +244,7 @@ export function NavMenu() {
                         </div>
                         <div className="px-3 py-2 border-t border-border">
                           <Link
-                            href="/servicos"
+                            href="/servicos/"
                             className="text-xs text-muted-foreground hover:text-primary transition-colors duration-200"
                             onClick={() => setShowServicesDropdown(false)}
                           >

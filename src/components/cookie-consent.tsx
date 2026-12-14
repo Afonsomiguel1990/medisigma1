@@ -71,7 +71,7 @@ export const CookieConsentComponent = () => {
                 {
                   title: "Utilização de Cookies",
                   description:
-                    "Utilizamos cookies para garantir as funcionalidades básicas do website e para melhorar a sua experiência online. Pode escolher, para cada categoria, se pretende ou não dar o seu consentimento a qualquer momento. Para mais detalhes sobre cookies e outros dados sensíveis, por favor leia a nossa <a href='/politica-de-privacidade' class='cc__link'>política de privacidade</a>.",
+                    "Utilizamos cookies para garantir as funcionalidades básicas do website e para melhorar a sua experiência online. Pode escolher, para cada categoria, se pretende ou não dar o seu consentimento a qualquer momento. Para mais detalhes sobre cookies e outros dados sensíveis, por favor leia a nossa <a href='/politica-de-privacidade/' class='cc__link'>política de privacidade</a>.",
                 },
                 {
                   title: "Cookies estritamente necessários",
@@ -94,7 +94,7 @@ export const CookieConsentComponent = () => {
                 {
                   title: "Mais informações",
                   description:
-                    'Para qualquer questão relacionada com a nossa política de cookies e as suas escolhas, por favor <a class="cc__link" href="/contact">contacte-nos</a>.',
+                    'Para qualquer questão relacionada com a nossa política de cookies e as suas escolhas, por favor <a class="cc__link" href="/contact/">contacte-nos</a>.',
                 },
               ],
             },

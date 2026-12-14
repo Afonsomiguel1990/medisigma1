@@ -33,7 +33,7 @@ export function HeroSection() {
               {hero.cta.primary.text}
             </Link>
             <Link
-              href="/servicos"
+              href="/servicos/"
               className="h-9 flex items-center justify-center text-sm font-normal tracking-wide rounded-full text-primary px-4 bg-background border border-border hover:bg-accent active:scale-95 transition-colors"
             >
               Ver Serviços

@@ -1,3 +1,5 @@
+import { serviceIdentity } from "@/lib/organization";
+import Image from "next/image";
 import { ServiceRequestGuide } from '@/components/service-request-guide';
 import { ServiceMediaSection } from "@/components/service-media/section";
 import React from 'react';
@@ -27,13 +29,8 @@ export const metadata: Metadata = {
 
 const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Service',
+    ...serviceIdentity("manutencao-extintores"),
     'name': 'Manutenção de Extintores',
-    'provider': {
-        '@type': 'Organization',
-        'name': 'MediSigma',
-        'url': 'https://www.medisigma.pt',
-    },
     'serviceType': 'Segurança Contra Incêndios',
     'description': 'Serviço de manutenção preventiva e corretiva de extintores de incêndio, com registo das intervenções.',
 };
@@ -71,14 +68,15 @@ export default function ManutencaoExtintoresPage() {
                                 </div>
                             </div>
                             <div className="lg:text-right">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img
+                                <Image
                                     src="/images/uploads/tecnico.jpg"
                                     alt="Técnico a realizar manutenção de extintor"
                                     width={600}
                                     height={400}
+                                    sizes="(max-width: 767px) calc(100vw - 80px), (max-width: 1023px) calc(100vw - 128px), 552px"
+                                    priority
+                                    fetchPriority="high"
                                     className="rounded-xl shadow-2xl object-cover h-[400px] w-full"
-                                    loading="eager"
                                 />
                             </div>
                         </div>
@@ -146,12 +144,12 @@ export default function ManutencaoExtintoresPage() {
                             </div>
 
                             <div className="space-y-6 sticky top-24">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img
+                                <Image
                                     src="/images/uploads/seloextintores.jpg"
                                     alt="Selo de manutenção de extintores"
                                     width={500}
-                                    height={600}
+                                    height={224}
+                                    sizes="(max-width: 767px) calc(100vw - 80px), (max-width: 1023px) calc(100vw - 128px), 552px"
                                     className="rounded-xl shadow-lg border border-border w-full object-cover"
                                     loading="lazy"
                                 />

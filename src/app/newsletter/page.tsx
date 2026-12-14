@@ -58,7 +58,7 @@ export default function NewsletterPage() {
 
               <p className="text-sm text-gray-600">
                 Os seus dados serão tratados com confidencialidade de acordo com a nossa{" "}
-                <a href="/politica-de-privacidade" className="text-secondary hover:underline">
+                <a href="/politica-de-privacidade/" className="text-secondary hover:underline">
                   Política de Privacidade
                 </a>.
               </p>

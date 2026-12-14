@@ -1,3 +1,4 @@
+import { serviceIdentity } from "@/lib/organization";
 import React from 'react';
 import Image from 'next/image';
 import { Metadata } from 'next';
@@ -31,11 +32,10 @@ export const metadata: Metadata = {
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "EducationalOrganization",
+  ...serviceIdentity("formacao-certificada"),
   "name": "MediSigma - Formação Certificada",
-  "url": "https://www.medisigma.pt/servicos/formacao-certificada",
   "description": "O Grupo MEDISIGMA elabora ações de formação específicas, de acordo com as necessidades de formação apresentadas pelas entidades solicitadoras.",
-  "knowsAbout": [
+  "serviceType": [
     "Segurança no Trabalho",
     "Primeiros Socorros",
     "Proteção de Pessoas e Bens",
@@ -83,9 +83,11 @@ export default function FormacaoCertificadaPage() {
                   src="/images/uploads/servicos/formacao-2.jpg"
                   alt="Sala com formandos a assistir a uma formação da Medisigma"
                   width={500}
-                  height={400}
-                  className="rounded-lg shadow-xl"
+                  height={375}
+                  sizes="(max-width: 580px) calc(100vw - 80px), 500px"
                   priority
+                  fetchPriority="high"
+                  className="rounded-lg shadow-xl"
                 />
               </div>
             </div>
@@ -128,7 +130,7 @@ export default function FormacaoCertificadaPage() {
                 Áreas de formação
               </h2>
               <p className="text-base md:text-lg text-gray-600 max-w-3xl mx-auto">
-                A formação pode ser organizada em três áreas ligadas à saúde e à segurança, articulando-se com serviços como a <Link href="/servicos/seguranca-no-trabalho" className="text-secondary font-semibold hover:underline">Segurança no Trabalho</Link> e a <Link href="/servicos/seguranca-alimentar" className="text-secondary font-semibold hover:underline">Segurança Alimentar</Link>. O programa e a documentação emitida devem corresponder ao âmbito contratado.
+                A formação pode ser organizada em três áreas ligadas à saúde e à segurança, articulando-se com serviços como a <Link href="/servicos/seguranca-no-trabalho/" className="text-secondary font-semibold hover:underline">Segurança no Trabalho</Link> e a <Link href="/servicos/seguranca-alimentar/" className="text-secondary font-semibold hover:underline">Segurança Alimentar</Link>. O programa e a documentação emitida devem corresponder ao âmbito contratado.
               </p>
             </div>
             <div className="grid md:grid-cols-3 gap-6 md:gap-8">
@@ -257,7 +259,8 @@ export default function FormacaoCertificadaPage() {
                   src="/images/uploads/servicos/formacao-1.jpg"
                   alt="Formandos a interagir numa sessão de formação da Medisigma"
                   width={500}
-                  height={400}
+                  height={333}
+                  sizes="(max-width: 580px) calc(100vw - 80px), 500px"
                   className="rounded-lg shadow-xl"
                   loading="lazy"
                 />

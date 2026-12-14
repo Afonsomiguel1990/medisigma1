@@ -1,3 +1,4 @@
+import { serviceIdentity } from "@/lib/organization";
 import React from 'react';
 import { Metadata } from 'next';
 import { Apple, Leaf, Heart, Brain, Users, CheckCircle } from 'lucide-react';
@@ -17,13 +18,8 @@ export const metadata: Metadata = {
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Service',
+  ...serviceIdentity("nutricao"),
   'name': 'Nutrição',
-  'provider': {
-    '@type': 'Organization',
-    'name': 'MediSigma',
-    'url': 'https://www.medisigma.pt',
-  },
   'serviceType': 'Nutrição',
   'description': 'Serviços de Nutrição focados no bem-estar dos colaboradores e na promoção de hábitos alimentares saudáveis no local de trabalho.',
 };
@@ -62,7 +58,7 @@ export default function NutricaoPage() {
               </div>
               <div className="text-center">
                 {/* Imagem Placeholder - substituir pela imagem correta */}
-                <Image src="/images/uploads/sundaraprakash-r-AMNvyr5RH-c-unsplash (1).jpg" alt="Nutrição" width={500} height={500} className="max-w-full h-auto rounded-lg shadow-lg" />
+                <Image src="/images/uploads/sundaraprakash-r-AMNvyr5RH-c-unsplash (1).jpg" alt="Nutrição" width={500} height={334} sizes="(max-width: 767px) calc(100vw - 80px), (max-width: 1023px) calc(100vw - 128px), 552px" priority fetchPriority="high" className="max-w-full h-auto rounded-lg shadow-lg" />
               </div>
             </div>
           </div>

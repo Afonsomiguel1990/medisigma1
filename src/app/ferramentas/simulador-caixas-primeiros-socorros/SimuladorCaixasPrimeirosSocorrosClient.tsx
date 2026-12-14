@@ -146,7 +146,7 @@ export default function SimuladorCaixasPrimeirosSocorrosClient() {
           <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden />
           <li>
             <Link
-              href="/blog/kit-primeiros-socorros-empresa"
+              href="/blog/kit-primeiros-socorros-empresa/"
               className="hover:text-secondary hover:underline"
             >
               {COPY.breadcrumb.blog}

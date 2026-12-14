@@ -1,3 +1,5 @@
+import { serviceIdentity } from "@/lib/organization";
+import Image from "next/image";
 import { ServiceMediaSection } from "@/components/service-media/section";
 import React from 'react';
 import { Metadata } from 'next';
@@ -131,28 +133,13 @@ const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'Service',
-      '@id': `${pageUrl}#service`,
+      ...serviceIdentity("controlo-pragas"),
       name: 'Controlo de Pragas para Empresas e HACCP',
       serviceType: 'Controlo integrado de pragas urbanas',
-      url: pageUrl,
       description: pageDescription,
       areaServed: {
         '@type': 'Country',
         name: 'Portugal',
-      },
-      provider: {
-        '@type': 'Organization',
-        name: 'MediSigma',
-        url: 'https://www.medisigma.pt',
-        logo: 'https://www.medisigma.pt/logomedisigma.svg',
-        contactPoint: {
-          '@type': 'ContactPoint',
-          telephone: '+351241331504',
-          contactType: 'customer service',
-          areaServed: 'PT',
-          availableLanguage: 'Portuguese',
-        },
       },
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
@@ -351,14 +338,15 @@ export default function ControloPragasPage() {
                 </div>
               </div>
               <div className="lg:text-right">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image
                   src="/images/uploads/servicos/tecnico-de-pragas.png"
                   alt="Técnico especializado em controlo de pragas a realizar inspeção"
                   width={600}
-                  height={400}
+                  height={327}
+                  sizes="(max-width: 767px) calc(100vw - 80px), (max-width: 1023px) calc(100vw - 128px), 552px"
+                  priority
+                  fetchPriority="high"
                   className="rounded-xl shadow-2xl"
-                  loading="eager"
                 />
               </div>
             </div>
@@ -473,12 +461,12 @@ export default function ControloPragasPage() {
           <div className="container mx-auto px-6 md:px-8 max-w-6xl">
             <div className="grid lg:grid-cols-2 gap-10 md:gap-14 items-center">
               <div>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image
                   src="/images/uploads/servicos/tecnico-de-pragas-2.png"
                   alt="Técnico especializado a realizar controlo integrado de pragas"
                   width={500}
-                  height={400}
+                  height={273}
+                  sizes="(max-width: 767px) calc(100vw - 80px), (max-width: 1023px) calc(100vw - 128px), 552px"
                   className="rounded-xl shadow-lg w-full"
                   loading="lazy"
                 />
@@ -499,7 +487,7 @@ export default function ControloPragasPage() {
                   ))}
                 </div>
                 <div className="mt-8">
-                  <Link href="/servicos/seguranca-alimentar" className="inline-flex items-center gap-2 text-secondary font-semibold hover:underline">
+                  <Link href="/servicos/seguranca-alimentar/" className="inline-flex items-center gap-2 text-secondary font-semibold hover:underline">
                     Integrar com Segurança Alimentar (HACCP)
                   </Link>
                 </div>

@@ -103,7 +103,7 @@ export default function FAQExtintoresPage() {
                                 <article className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
                                     <h3 className="text-xl font-semibold text-gray-900 mb-3">A manutenção de extintores é obrigatória por lei em Portugal?</h3>
                                     <p className="text-gray-700 leading-relaxed">
-                                        Sim. Todos os edifícios e empresas estão obrigados a ter equipamentos de <Link href="/servicos/seguranca-incendios" className="text-secondary hover:underline font-medium">Segurança Contra Incêndios em Edifícios (SCIE)</Link> em estado operacional contínuo, impondo-se a sua manutenção regular para assegurar a proteção de pessoas e bens.
+                                        Sim. Todos os edifícios e empresas estão obrigados a ter equipamentos de <Link href="/servicos/seguranca-incendios/" className="text-secondary hover:underline font-medium">Segurança Contra Incêndios em Edifícios (SCIE)</Link> em estado operacional contínuo, impondo-se a sua manutenção regular para assegurar a proteção de pessoas e bens.
                                     </p>
                                 </article>
 

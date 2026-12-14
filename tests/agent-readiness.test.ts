@@ -15,7 +15,9 @@ import { htmlToMarkdown } from "../src/lib/markdown";
 import {
   MEDISIGMA,
   MEDISIGMA_POSTAL_ADDRESS,
+  organizationId,
   organizationAndWebsiteJsonLd,
+  serviceIdentity,
 } from "../src/lib/organization";
 import {
   canonicalTrailingSlashPath,
@@ -23,9 +25,31 @@ import {
   isSafeBlogPath,
   ORIGINAL_PATH_HEADER,
   REPRESENTATION_SOURCE_HEADER,
+  VALID_SERVICE_SLUGS,
 } from "../src/lib/public-routes";
 import { middleware } from "../src/middleware";
 import { RESOURCES } from '../src/lib/resources/catalog';
+
+test("service identifiers share one provider and use canonical public URLs", () => {
+  for (const slug of VALID_SERVICE_SLUGS) {
+    const identity = serviceIdentity(slug);
+    const url = "https://www.medisigma.pt/servicos/" + slug + "/";
+    assert.equal(identity.url, url);
+    assert.equal(identity["@id"], url + "#service");
+    assert.equal(identity.provider["@id"], organizationId);
+    assert.equal(identity["@type"], "Service");
+  }
+});
+
+test("robots keeps private routes excluded and points crawlers to the public sitemap", async () => {
+  const robots = await readFile("public/robots.txt", "utf8");
+  const rules = robots.split(/\r?\n/).map(line => line.split("#")[0].trim()).filter(Boolean);
+  assert.ok(rules.includes("Sitemap: https://www.medisigma.pt/sitemap.xml"));
+  for (const path of ["/admin", "/estatisticas", "/cv/", "/api/cv/"]) {
+    assert.ok(rules.includes("Disallow: " + path));
+  }
+  for (const rule of rules) assert.match(rule, /^(User-agent|Allow|Disallow|Sitemap):/i);
+});
 
 test('retired business pages redirect to their equivalent and removed pages stay out of the index', async () => {
   const redirects = [

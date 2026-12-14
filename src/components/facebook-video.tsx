@@ -7,6 +7,38 @@ import * as CookieConsent from "vanilla-cookieconsent";
 import { ramiroTestimonial } from "@/lib/testimonials";
 
 export function FacebookVideo() {
+  return (
+    <FacebookPlayer
+      videoUrl={ramiroTestimonial.videoUrl}
+      title="Testemunho do Restaurante O Ramiro sobre a Medisigma"
+      poster={ramiroTestimonial.poster}
+      posterAlt="Ramiro durante a entrevista com a equipa Medisigma"
+      durationLabel={ramiroTestimonial.durationLabel}
+    />
+  );
+}
+
+export function FctVideo() {
+  return (
+    <FacebookPlayer
+      videoUrl="https://www.facebook.com/reel/1865412721162678/"
+      title="Grupo Medisigma | Usar o saldo do FCT para pagar formação certificada"
+      poster="/images/uploads/blog/fct-formacao-certificada.jpg"
+      posterAlt="Uma representante do Grupo Medisigma fala ao microfone junto a uma árvore de Natal"
+      durationLabel="51 s"
+    />
+  );
+}
+
+type FacebookPlayerProps = {
+  videoUrl: string;
+  title: string;
+  poster: string;
+  posterAlt: string;
+  durationLabel: string;
+};
+
+function FacebookPlayer({ videoUrl, title, poster, posterAlt, durationLabel }: FacebookPlayerProps) {
   const [allowed, setAllowed] = useState(false);
 
   useEffect(() => {
@@ -33,8 +65,8 @@ export function FacebookVideo() {
       <div className="relative aspect-[9/16] overflow-hidden rounded-2xl bg-slate-950 shadow-lg">
         {allowed ? (
           <iframe
-            src={ramiroTestimonial.embedUrl}
-            title="Testemunho do Restaurante O Ramiro sobre a Medisigma"
+            src={`https://www.facebook.com/plugins/video.php?height=640&href=${encodeURIComponent(videoUrl)}&show_text=false&width=360&t=0`}
+            title={title}
             width="360"
             height="640"
             className="absolute inset-0 h-full w-full border-0"
@@ -44,14 +76,14 @@ export function FacebookVideo() {
         ) : (
           <>
             <Image
-              src={ramiroTestimonial.poster}
-              alt="Ramiro durante a entrevista com a equipa Medisigma"
+              src={poster}
+              alt={posterAlt}
               fill
               sizes="(max-width: 400px) 100vw, 360px"
               className="object-cover"
             />
             <div className="absolute inset-x-0 top-0 bg-gradient-to-b from-black/70 to-transparent px-5 py-5">
-              <span className="text-sm font-medium text-white">Vídeo · {ramiroTestimonial.durationLabel}</span>
+              <span className="text-sm font-medium text-white">Vídeo · {durationLabel}</span>
             </div>
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/85 to-transparent px-5 pb-6 pt-24 text-white">
               <button
@@ -71,14 +103,14 @@ export function FacebookVideo() {
         )}
       </div>
       <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs leading-relaxed text-muted-foreground">
-        <a href={ramiroTestimonial.videoUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-foreground">
+        <a href={videoUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-foreground">
           Ver no Facebook
         </a>
         <button type="button" onClick={() => CookieConsent.showPreferences()} className="underline underline-offset-4 hover:text-foreground">
           Gerir cookies
         </button>
       </figcaption>
-      <noscript><p>Para ver a entrevista, use a ligação &quot;Ver no Facebook&quot;.</p></noscript>
+      <noscript><p>Para ver o vídeo, use a ligação &quot;Ver no Facebook&quot;.</p></noscript>
     </figure>
   );
 }

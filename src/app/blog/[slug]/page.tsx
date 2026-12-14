@@ -9,7 +9,7 @@ import Image from 'next/image';
 import { compileMDX } from 'next-mdx-remote/rsc';
 import Link from 'next/link';
 import remarkGfm from 'remark-gfm';
-import { FacebookVideo } from '@/components/facebook-video';
+import { FacebookVideo, FctVideo } from '@/components/facebook-video';
 import { FoodHygieneVideo } from '@/components/food-hygiene-video';
 import { NoiseAssessmentMedia } from '@/components/noise-assessment-media';
 import { ramiroTestimonial } from '@/lib/testimonials';
@@ -35,7 +35,7 @@ export default async function PostPage(props: { params: Promise<{ slug: string }
     try {
       const { content } = await compileMDX({
         source: post.content_mdx,
-        components: { FacebookVideo, FoodHygieneVideo, NoiseAssessmentMedia, table: ArticleTable },
+        components: { FacebookVideo, FctVideo, FoodHygieneVideo, NoiseAssessmentMedia, table: ArticleTable },
         options: {
           parseFrontmatter: false,
           mdxOptions: { remarkPlugins: [remarkGfm, remarkSafeEditorial] },

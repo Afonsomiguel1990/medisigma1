@@ -16,7 +16,7 @@ import {
 } from '@/components/ui/select';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { PostWithTags, CreatePostData, UpdatePostData, generateSlug } from '@/lib/posts';
-import { FacebookVideo } from '@/components/facebook-video';
+import { FacebookVideo, FctVideo } from '@/components/facebook-video';
 import { FoodHygieneVideo } from '@/components/food-hygiene-video';
 import { compileMDX } from 'next-mdx-remote/rsc';
 import Image from 'next/image';
@@ -61,7 +61,7 @@ export default function PostEditor({ post, onSave, saving }: PostEditorProps) {
     try {
       const { content } = await compileMDX({
         source: contentMdx,
-            components: { FacebookVideo, FoodHygieneVideo },
+        components: { FacebookVideo, FctVideo, FoodHygieneVideo },
         options: {
           parseFrontmatter: false,
               mdxOptions: { remarkPlugins: [remarkSafeEditorial] },

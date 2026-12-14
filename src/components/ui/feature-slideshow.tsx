@@ -103,7 +103,7 @@ export const Feature = ({
   const [imageLoaded, setImageLoaded] = useState<boolean>(false);
   const [previousIndex, setPreviousIndex] = useState<number>(-1);
 
-  const carouselRef = useRef<HTMLUListElement>(null);
+  const carouselRef = useRef<HTMLDivElement>(null);
   const leftListRef = useRef<HTMLDivElement>(null);
   const ref = useRef(null);
   const isInView = useInView(ref, {
@@ -372,7 +372,7 @@ export const Feature = ({
             {renderMedia()}
           </div>
 
-          <ul
+          <div
             ref={carouselRef}
             className="col-span-5 flex snap-x flex-nowrap overflow-x-auto [-ms-overflow-style:none] [-webkit-mask-image:linear-gradient(90deg,transparent,black_10%,white_90%,transparent)] [mask-image:linear-gradient(90deg,transparent,black_10%,white_90%,transparent)] [scrollbar-width:none] lg:hidden [&::-webkit-scrollbar]:hidden snap-mandatory"
             style={{
@@ -380,7 +380,9 @@ export const Feature = ({
             }}
           >
             {featureItems.map((item, index) => (
-              <a
+              <button
+                type="button"
+                aria-pressed={currentIndex === index}
                 key={item.id}
                 className="card relative grid h-full max-w-64 shrink-0 items-start justify-center p-3 bg-background border-l last:border-r border-t border-b first:rounded-tl-xl last:rounded-tr-xl"
                 onClick={() => setCurrentIndex(index)}
@@ -388,7 +390,7 @@ export const Feature = ({
                   scrollSnapAlign: "center",
                 }}
               >
-                <div
+                <span
                   className={cn(
                     "absolute overflow-hidden rounded-lg transition-opacity",
                     "data-[state=closed]:opacity-0 data-[state=open]:opacity-100",
@@ -406,7 +408,7 @@ export const Feature = ({
                   )}
                   data-state={currentIndex === index ? "open" : "closed"}
                 >
-                  <div
+                  <span
                     className={cn(
                       "absolute transition-all ease-linear",
                       lineColor,
@@ -431,16 +433,16 @@ export const Feature = ({
                         currentIndex === index ? `${collapseDelay}ms` : "0s",
                     }}
                   />
-                </div>
-                <div className="flex flex-col gap-2 text-center">
+                </span>
+                <span className="flex flex-col gap-2 text-center">
                   <span className="text-lg font-bold normal-case">{item.title}</span>
-                  <p className="mx-0 max-w-sm text-balance text-sm font-medium leading-relaxed">
+                  <span className="mx-0 max-w-sm text-balance text-sm font-medium leading-relaxed">
                     {item.content}
-                  </p>
-                </div>
-              </a>
+                  </span>
+                </span>
+              </button>
             ))}
-          </ul>
+          </div>
         </div>
       </div>
     </div>

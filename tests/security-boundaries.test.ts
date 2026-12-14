@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { PDFDocument, PDFName, PDFString } from 'pdf-lib';
 import * as CFB from 'cfb';
 import { zipSync, strToU8 } from 'fflate';
@@ -81,6 +82,14 @@ test('admin writes require same origin and a session-bound CSRF token; public JS
     assert.equal(await validCsrf(request()),true);assert.equal(await validCsrf(request('https://attacker.org')),false);assert.equal(await validCsrf(request(undefined,'')),false);assert.equal(await validCsrf(request(undefined,undefined,'Basic another')),false);
     const candidate=validateCandidate({nome:'João',email:'test@example.org'},'application');assert.equal(candidate.payload.telefone,'');assert.equal(candidate.payload.mensagem,'');
   } finally {if(previous===undefined)delete process.env.SUPABASE_SERVICE_ROLE;else process.env.SUPABASE_SERVICE_ROLE=previous;}
+});
+test('legacy CMS entry executes no remote code and preserves first-party editorial access',async()=>{
+  const html=await readFile('public/admin/index.html','utf8');
+  assert.doesNotMatch(html,/<script\b/i);
+  assert.doesNotMatch(html,/\b(?:src|href)\s*=\s*["']https?:\/\//i);
+  assert.match(html,/Content-Security-Policy[^>]+default-src 'none'/i);
+  assert.match(html,/http-equiv="refresh" content="0;url=\/admin\/blog\/"/i);
+  assert.match(html,/href="\/admin\/blog\/"/i);
 });
 test('Slack renders submitted strings as plain text and disables link previews',()=>{
   const payload=formatSlackMessage({tipo:'candidatura',nome:'<!channel>',email:'test@example.org',telefone:'',mensagem:'<https://attacker.org|click> <!here>',cv_link:'https://www.medisigma.pt/cv/123#token=secret'});

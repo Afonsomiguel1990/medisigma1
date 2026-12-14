@@ -104,7 +104,7 @@ export function WinterSnow() {
         <canvas
           ref={canvas}
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 left-0 z-30 w-full"
+          className="pointer-events-none absolute top-0 left-0 z-30 h-0 w-full"
         />
       )}
       <button

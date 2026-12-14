@@ -150,9 +150,12 @@ export function mountSnow(canvas: HTMLCanvasElement, hero: HTMLElement) {
     if (canvas.width !== pixels || canvas.height !== rows) {
       canvas.width = pixels;
       canvas.height = rows;
-      canvas.style.height = height + "px";
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     }
+    // Keep the layout origin fixed. A bottom-anchored canvas moves up when
+    // its initial intrinsic 300x150 box is replaced, generating a CLS event.
+    canvas.style.height = height + "px";
+    canvas.style.transform = "translateY(-" + headerHeight + "px)";
   }
 
   function tick(timestamp: number) {

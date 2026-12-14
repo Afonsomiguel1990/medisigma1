@@ -76,6 +76,9 @@ export function FirstBentoAnimation() {
           <div className="flex items-center bg-background rounded-full w-fit border border-border flex-shrink-0">
             <img
               src="https://randomuser.me/api/portraits/women/79.jpg"
+              width={32}
+              height={32}
+              loading="lazy"
               alt="User Avatar"
               className="size-8 rounded-full flex-shrink-0"
             />

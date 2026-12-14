@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import React from "react";
+import Image from "next/image";
 import { Marquee } from "@/components/ui/marquee";
 import { cn } from "@/lib/utils";
 
@@ -36,7 +37,11 @@ export const TestimonialCard = ({
     </div>
 
     <div className="flex w-full select-none items-center justify-start gap-3.5">
-      <img src={img} alt={name} className="size-8 rounded-full" />
+      {img && (img.startsWith("/") ? (
+        <Image src={img} alt={name} width={32} height={32} className="size-8 rounded-full" />
+      ) : (
+        <img src={img} alt={name} width={32} height={32} loading="lazy" className="size-8 rounded-full" />
+      ))}
 
       <div>
         <p className="font-medium text-primary/90">{name}</p>

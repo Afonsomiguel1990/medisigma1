@@ -5,6 +5,7 @@ import { Icons } from "@/components/icons";
 import { FlickeringGrid } from "@/components/ui/flickering-grid";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { siteConfig } from "@/lib/config";
+import Image from "next/image";
 import Link from "next/link";
 import { ContactLink } from "@/components/custom/contact-link";
 import { MEDISIGMA } from "@/lib/organization";
@@ -79,16 +80,23 @@ export function FooterSection() {
             <div className="flex items-center justify-center gap-3 flex-wrap">
               <img
                 src="/admin/certificados.svg"
+                loading="lazy"
                 alt="Certificações Entidades: ACT, DGS, ANEPC, DGERT, SGS NP4413"
                 className="h-14 md:h-[70px] w-auto object-contain"
               />
-              <img
+              <Image
                 src="/certifs_employees_PLATINUM Medisigma.png"
+                width={71}
+                height={70}
+                sizes="(min-width: 768px) 71px, 57px"
                 alt="ChooseMyCompany Employees Platinum Portugal 2026 - Certificação Satisfação Colaboradores"
                 className="h-14 md:h-[70px] w-auto object-contain"
               />
-              <img
+              <Image
                 src="/certifs_employees_HAPPYATWORK - Medisigma.png"
+                width={71}
+                height={70}
+                sizes="(min-width: 768px) 71px, 57px"
                 alt="ChooseMyCompany Employees HappyAtWork Portugal 2026 - Excelência Ambiente de Trabalho"
                 className="h-14 md:h-[70px] w-auto object-contain"
               />

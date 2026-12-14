@@ -17,13 +17,15 @@ import { ArticleTable } from '@/components/article-table';
 import { MEDISIGMA, organizationId } from '@/lib/organization';
 import { DEFAULT_OG_IMAGE } from '@/lib/social-metadata';
 
+const getArticle = React.cache(getPostBySlug);
+
 export default async function PostPage(props: { params: Promise<{ slug: string }> }) {
   const params = await props.params;
 
   const alias = BLOG_ALIASES[params.slug];
   if (alias) permanentRedirect(`/blog/${alias}/`);
 
-  const post = await getPostBySlug(params.slug);
+  const post = await getArticle(params.slug);
 
   if (!post) {
     notFound();
@@ -134,6 +136,7 @@ export default async function PostPage(props: { params: Promise<{ slug: string }
                   sizes="(min-width: 1024px) 896px, calc(100vw - 48px)"
                   className="w-full h-auto rounded-lg shadow-lg object-cover max-h-[160px] sm:max-h-[240px] lg:max-h-[320px]"
                   priority
+                  fetchPriority="high"
                 />
               </div>
             )}
@@ -247,7 +250,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
 
   const slugToUse = BLOG_ALIASES[params.slug] || params.slug;
 
-  const post = await getPostBySlug(slugToUse);
+  const post = await getArticle(slugToUse);
 
   if (!post) {
     return {

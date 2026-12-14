@@ -17,7 +17,7 @@ export function CommercialHero({ title, intro, image, action, sectionLink }: {
         <Link href={action.href} className="mt-7 inline-flex min-h-12 items-center justify-center rounded-lg bg-secondary px-6 py-3 text-center font-semibold text-white transition-colors hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary">{action.label}</Link>
       </div>
       <div className="relative aspect-[4/3] min-w-0 lg:aspect-auto lg:min-h-[470px]">
-        <Image src={image.src} alt={image.alt} fill priority sizes="(max-width: 1023px) 92vw, 600px" className="object-cover" style={{ objectPosition: image.position || 'center' }} />
+        <Image src={image.src} alt={image.alt} fill priority fetchPriority="high" sizes="(max-width: 1023px) 92vw, 600px" className="object-cover" style={{ objectPosition: image.position || 'center' }} />
       </div>
     </div>
   </section>;

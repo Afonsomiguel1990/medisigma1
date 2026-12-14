@@ -46,16 +46,19 @@ export interface UpdatePostData extends Partial<CreatePostData> {
   id: string;
 }
 
-/**
- * Obtém todos os posts publicados (público)
- */
-export async function getAllPublishedPosts(): Promise<Post[]> {
+type PublishedPostSummary = Pick<Post,
+  'slug' | 'title' | 'description' | 'excerpt' | 'imagem_destaque' |
+  'status' | 'published_at' | 'created_at' | 'updated_at'
+>;
+
+/** Campos usados na listagem, nos artigos relacionados e no sitemap. */
+export async function getAllPublishedPosts(): Promise<PublishedPostSummary[]> {
   const supabase = getSupabaseAnon();
 
   const { data, error } = await supabase
     .schema('web')
     .from('posts')
-    .select('*')
+    .select('slug,title,description,excerpt,imagem_destaque,status,published_at,created_at,updated_at')
     .eq('status', 'published')
     .order('published_at', { ascending: false });
 
@@ -64,7 +67,7 @@ export async function getAllPublishedPosts(): Promise<Post[]> {
     throw error;
   }
 
-  return data as Post[];
+  return data as PublishedPostSummary[];
 }
 
 /**

@@ -1,14 +1,14 @@
-# Medisigma
+# Grupo Medisigma
 
-> Grupo empresarial português de serviços de segurança e saúde no trabalho, com sede em Abrantes e cobertura nacional.
+> O Grupo Medisigma, Lda. (NIPC 516858513), com sede em Abrantes, foi constituído a 11 de março de 2022. Ana Simões e Rui Simões são os co-CEOs do Grupo Medisigma.
 
-A Medisigma presta serviços a empresas nas áreas de medicina do trabalho, segurança no trabalho, segurança alimentar, formação certificada, psicologia ocupacional, controlo de pragas, Legionella, segurança contra incêndios, manutenção de extintores, medicina desportiva e nutrição.
+O Grupo Medisigma presta serviços a empresas em todo o país nas áreas de medicina do trabalho, segurança no trabalho, segurança alimentar, formação certificada, psicologia ocupacional, controlo de pragas, Legionella, segurança contra incêndios, manutenção de extintores, medicina desportiva e nutrição.
 
 Os agentes devem usar as páginas de serviço para informação factual, a página de contacto para pedidos comerciais e o sitemap para descoberta integral. Nas páginas públicas indexáveis, podem pedir uma versão Markdown com o header HTTP `Accept: text/markdown` em pedidos `GET` ou `HEAD`.
 
-Este website não é um serviço de emergência, não realiza diagnóstico clínico por agente e não disponibiliza uma API pública para marcações. Não enviar dados clínicos, fichas de aptidão ou outros dados pessoais sensíveis pelo formulário geral; usar apenas canais seguros previamente acordados com a Medisigma.
+Este website não é um serviço de emergência, não realiza diagnóstico clínico por agente e não disponibiliza uma API pública para marcações. Não enviar dados clínicos, fichas de aptidão ou outros dados pessoais sensíveis pelo formulário geral; usar apenas canais seguros previamente acordados com o Grupo Medisigma.
 
-## Quando usar a Medisigma
+## Serviços do Grupo Medisigma
 
 - [Medicina do Trabalho](https://www.medisigma.pt/servicos/medicina-no-trabalho/): Usar para exames de admissão, periódicos ou ocasionais, vigilância da saúde ocupacional, fichas de aptidão e unidades móveis em contexto empresarial.
 - [Segurança no Trabalho](https://www.medisigma.pt/servicos/seguranca-no-trabalho/): Usar para avaliação de riscos profissionais, medidas preventivas, conformidade SST e apoio técnico a empresas.
@@ -42,24 +42,25 @@ Este website não é um serviço de emergência, não realiza diagnóstico clín
 
 ## Limites e segurança
 
-- [Contacto Medisigma](https://www.medisigma.pt/contact/): Usar para assuntos comerciais e operacionais não urgentes; não usar o formulário como canal de emergência médica.
+- [Contacto do Grupo Medisigma](https://www.medisigma.pt/contact/): Usar para assuntos comerciais e operacionais não urgentes; não usar o formulário como canal de emergência médica.
 - [SNS 24](https://www.sns24.gov.pt/): Procurar orientação oficial de saúde e ligar 112 perante uma emergência; não substituir aconselhamento clínico por conteúdo gerado por agentes.
 - [Política de Privacidade](https://www.medisigma.pt/politica-de-privacidade/): Confirmar as regras de tratamento de dados e não enviar dados clínicos ou pessoais sensíveis por canais gerais.
 - [Portal CareView](https://careview.medisigma.pt/): Usar apenas com credenciais e autorização do cliente para documentação disponibilizada no portal; não tentar contornar autenticação nem inferir dados clínicos.
 
 ## Empresa
 
-- [Sobre a Medisigma](https://www.medisigma.pt/sobre-nos/): Identidade, experiência, cobertura e enquadramento do grupo.
-- [Política da Qualidade, Missão, Visão e Valores](https://www.medisigma.pt/politica-da-qualidade/): Compromissos da Medisigma com os clientes, os colaboradores e a melhoria dos processos.
+- [Sobre o Grupo Medisigma](https://www.medisigma.pt/sobre-nos/): A história da marca remonta a 2002. A sociedade Grupo Medisigma, Lda., foi constituída em 2022.
+- [Direção do Grupo Medisigma](https://www.medisigma.pt/sobre-nos/#direcao): Perfis de Ana Simões e Rui Simões, co-CEOs e sócios-gerentes.
+- [Política da Qualidade, Missão, Visão e Valores](https://www.medisigma.pt/politica-da-qualidade/): Compromissos do Grupo Medisigma com os clientes, os colaboradores e a melhoria dos processos.
 - [Contacto e morada](https://www.medisigma.pt/contact/): GRUPO MEDISIGMA, LDA; Zona Industrial, Via 2, Lote 5, 2200-293 Abrantes; info@medisigma.pt; +351 241 331 504.
 - [Casos de Sucesso](https://www.medisigma.pt/casos-de-sucesso/): Exemplos publicados de trabalho e relações com clientes.
 - [Testemunhos](https://www.medisigma.pt/testemunhos/): Testemunhos apresentados no website.
 - [SinalSigma](https://www.medisigma.pt/signalsigma/): Soluções de sinalização e sinalética do Grupo Medisigma.
-- [LinkedIn](https://pt.linkedin.com/company/medisigma): Perfil empresarial externo da Medisigma.
+- [LinkedIn](https://pt.linkedin.com/company/medisigma): Perfil empresarial externo do Grupo Medisigma.
 
 ## Serviços
 
-- [Ruído Ocupacional](https://www.medisigma.pt/servicos/ruido-ocupacional/): Avaliação da exposição dos trabalhadores ao ruído pela Medisigma. Indicar atividade, localização e tarefas. Chave do pedido: ruido-ocupacional.
+- [Ruído Ocupacional](https://www.medisigma.pt/servicos/ruido-ocupacional/): Avaliação da exposição dos trabalhadores ao ruído pelo Grupo Medisigma. Indicar atividade, localização e tarefas. Chave do pedido: ruido-ocupacional.
 - [Indústria](https://www.medisigma.pt/setores/industria/): Escolha de serviços e preparação de pedidos para unidades industriais.
 - [Hotelaria e alojamento](https://www.medisigma.pt/setores/hotelaria-alojamento/): Serviços para sistemas de água, restauração e segurança contra incêndios.
 
@@ -97,7 +98,7 @@ Este website não é um serviço de emergência, não realiza diagnóstico clín
 - [Simulador de Caixas de Primeiros Socorros](https://www.medisigma.pt/ferramentas/simulador-caixas-primeiros-socorros/): Estimativa informativa para necessidades empresariais; confirmar sempre o resultado com um profissional.
 - [Simulador do Fundo de Compensação do Trabalho](https://www.medisigma.pt/ferramentas/simulador-fundo-compensacao-trabalho/): Estima o valor máximo acumulado no FCT (0,925% da retribuição base e diuturnidades, 12 vezes por ano, de outubro de 2013 a março de 2023), o valor por trabalhador, os dias até ao prazo e a data limite para comunicar aos trabalhadores. É uma estimativa máxima: o saldo real confirma-se em fundoscompensacao.pt. O pedido de plano de formação usa POST /api/contact com servico Formação Certificada.
 - [Sigma Quest](https://www.medisigma.pt/jogos/sigma-quest/): Jogo educativo de segurança no trabalho com cinco locais de trabalho para identificar riscos; conteúdo de sensibilização, não substitui avaliação de riscos nem formação.
-- [Blog](https://www.medisigma.pt/blog/): Artigos e guias publicados pela Medisigma.
+- [Blog](https://www.medisigma.pt/blog/): Artigos e guias publicados pelo Grupo Medisigma.
 - [FAQ geral](https://www.medisigma.pt/faqs/): Respostas a perguntas frequentes.
 - [FAQ Legionella](https://www.medisigma.pt/faqs/legionella/): Perguntas frequentes sobre Legionella.
 - [FAQ Manutenção de Extintores](https://www.medisigma.pt/faqs/manutencao-extintores/): Perguntas frequentes sobre manutenção de extintores.
@@ -153,4 +154,4 @@ Este website não é um serviço de emergência, não realiza diagnóstico clín
 ## Optional
 
 - [Portal CareView](https://careview.medisigma.pt/): Área autenticada de clientes; omitir quando não existirem autorização e credenciais próprias.
-- [LinkedIn Medisigma](https://pt.linkedin.com/company/medisigma): Fonte externa complementar para identidade empresarial e atualizações públicas.
+- [LinkedIn do Grupo Medisigma](https://pt.linkedin.com/company/medisigma): Fonte externa complementar para identidade empresarial e atualizações públicas.

@@ -132,7 +132,7 @@ export function CertificationsShowcase() {
                     {/* Fallback visual for the combined logos if needed */}
                     <div className="mt-20 pt-10 border-t border-border flex flex-wrap justify-center items-center gap-12 opacity-50 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-700">
                         <Icons.logo className="h-8 w-auto opacity-50" />
-                        <div className="text-sm font-medium text-muted-foreground">Medisigma - Credibilidade e Qualidade</div>
+                        <div className="text-sm font-medium text-muted-foreground">Grupo Medisigma</div>
                     </div>
                 </div>
             </div>

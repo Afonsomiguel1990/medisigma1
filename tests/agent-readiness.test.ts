@@ -10,6 +10,7 @@ import {
   MARKDOWN_MEDIA_TYPE,
   negotiatePublicRepresentation,
 } from "../src/lib/content-negotiation";
+import { directors, directorSchema } from "../src/lib/leadership";
 import { htmlToMarkdown } from "../src/lib/markdown";
 import {
   MEDISIGMA,
@@ -290,7 +291,19 @@ test("Organization and WebSite JSON-LD expose the complete public NAP", async ()
 
   assert.ok(organization);
   assert.ok(website);
+  assert.equal(organization.name, "Grupo Medisigma");
   assert.equal(organization.legalName, MEDISIGMA.legalName);
+  assert.equal(organization.foundingDate, "2022-03-11");
+  assert.deepEqual(organization.brand, { "@type": "Brand", name: "Medisigma" });
+  assert.equal("founder" in organization, false);
+  assert.equal(website.publisher?.["@id"], organization["@id"]);
+  const people = directors.map(directorSchema);
+  assert.deepEqual(people.map(person => person.name), ["Ana Simões", "Rui Simões"]);
+  for (const person of people) {
+    assert.equal(person.jobTitle, "Co-CEO");
+    assert.equal(person.worksFor["@id"], organization["@id"]);
+    assert.match(person.sameAs[0], /^https:\/\/(www|pt)\.linkedin\.com\/in\//);
+  }
   assert.equal(organization.email, MEDISIGMA.email);
   assert.equal(organization.telephone, MEDISIGMA.telephone);
   assert.equal(organization.address.streetAddress, MEDISIGMA.streetAddress);
@@ -305,22 +318,33 @@ test("llms.txt follows the v2 heading and link-list structure", async () => {
   const lines = llms.split(/\r?\n/);
   const headings = lines.filter((line) => /^#{1,6}\s/.test(line));
 
-  assert.equal(lines[0], "# Medisigma");
+  assert.equal(lines[0], "# Grupo Medisigma");
+  assert.match(lines[2], /11 de março de 2022/);
+  assert.match(lines[2], /Ana Simões e Rui Simões são os co-CEOs do Grupo Medisigma/);
+  assert.match(llms, /A história da marca remonta a 2002/);
   assert.match(lines[2], /^> /);
-  assert.ok(headings.some((line) => line === "## Quando usar a Medisigma"));
+  assert.ok(headings.some((line) => line === "## Serviços do Grupo Medisigma"));
   assert.ok(headings.every((line) => /^#(?:#)?\s/.test(line)));
   assert.match(llms, /Accept: text\/markdown/);
   assert.match(llms, /não realiza diagnóstico clínico/i);
   assert.match(llms, /não enviar dados clínicos/i);
 
-  let insideFileList = false;
+  let section = "";
+  const articles = new Set<string>();
   for (const line of lines) {
     if (/^##\s/.test(line)) {
-      insideFileList = true;
+      section = line;
       continue;
     }
-    if (insideFileList && line.trim()) {
+    if (!section || !line.trim()) continue;
+    if (section === "## Artigos do blog") {
+      const match = line.match(/^- \[[^\]]+\]\((https:\/\/www\.medisigma\.pt\/blog\/[a-z0-9-]+\/)\)$/);
+      assert.ok(match, line);
+      assert.ok(!articles.has(match[1]), "duplicate blog link: " + match[1]);
+      articles.add(match[1]);
+    } else {
       assert.match(line, /^- \[[^\]]+\]\(https?:\/\/[^)]+\): /);
     }
   }
+  assert.ok(articles.size > 0);
 });

@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { aboutUrl } from "@/lib/leadership";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
   authors: [
     {
       name: "Dra. Ana Simões",
-      url: siteConfig.url,
+      url: aboutUrl + "#ana-simoes",
     },
   ],
   creator: "Dra. Ana Simões",

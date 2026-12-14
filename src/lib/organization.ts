@@ -1,7 +1,8 @@
 import { siteConfig } from "@/lib/site";
 
 export const MEDISIGMA = {
-  name: "Medisigma",
+  name: "Grupo Medisigma",
+  foundingDate: "2022-03-11",
   legalName: "GRUPO MEDISIGMA, LDA",
   taxId: "516858513",
   email: "info@medisigma.pt",
@@ -17,8 +18,10 @@ export const MEDISIGMA = {
 
 export const MEDISIGMA_POSTAL_ADDRESS = `${MEDISIGMA.streetAddress}, ${MEDISIGMA.postalCode} ${MEDISIGMA.addressLocality}`;
 
-const organizationId = `${siteConfig.url}#organization`;
+export const organizationId = `${siteConfig.url}#organization`;
 const websiteId = `${siteConfig.url}#website`;
+
+const organizationDescription = "O Grupo Medisigma, com sede em Abrantes, presta serviços de saúde e segurança no trabalho a empresas em todo o país.";
 
 const services = [
   "Medicina do Trabalho",
@@ -43,7 +46,9 @@ export const organizationAndWebsiteJsonLd = {
       "@id": organizationId,
       name: MEDISIGMA.name,
       legalName: MEDISIGMA.legalName,
-      description: siteConfig.description,
+      foundingDate: MEDISIGMA.foundingDate,
+      brand: { "@type": "Brand", name: "Medisigma" },
+      description: organizationDescription,
       url: siteConfig.url,
       logo: {
         "@type": "ImageObject",
@@ -95,7 +100,7 @@ export const organizationAndWebsiteJsonLd = {
       "@id": websiteId,
       name: MEDISIGMA.name,
       alternateName: MEDISIGMA.legalName,
-      description: siteConfig.description,
+      description: organizationDescription,
       url: siteConfig.url,
       inLanguage: "pt-PT",
       publisher: { "@id": organizationId },

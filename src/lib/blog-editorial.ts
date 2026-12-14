@@ -1,3 +1,5 @@
+import { directors, directorSchema } from './leadership';
+
 const services = {
   medicine: { url: '/servicos/medicina-no-trabalho/', label: 'Medicina no Trabalho' },
   sst: { url: '/servicos/seguranca-no-trabalho/', label: 'Segurança no Trabalho' },
@@ -104,6 +106,10 @@ export function getServiceCta(slug: string) {
 
 export function getBlogAuthor(author: string | null | undefined) {
   const name = author?.trim() || 'Equipa Medisigma';
+  const byline = name.replace(/^dr(?:a|ª)?\.?\s+/i, '');
+  const director = directors.find(person => person.name.localeCompare(byline, 'pt', { sensitivity: 'base' }) === 0);
+  if (director) return { ...directorSchema(director), name };
+
   const institutional = /medisigma|^equipa\b|^equipa editorial\b/i.test(name);
   return institutional
     ? { '@type': 'Organization' as const, name, url: 'https://www.medisigma.pt/' }

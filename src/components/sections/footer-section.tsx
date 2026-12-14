@@ -123,7 +123,7 @@ export function FooterSection() {
         <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-20 w-full max-w-xs">
           <div className="border-t border-border/30 pt-3">
             <p className="text-xs text-muted-foreground text-center">
-              © {new Date().getFullYear()} Medisigma. Todos os direitos reservados.
+              © {new Date().getFullYear()} {MEDISIGMA.name}. Todos os direitos reservados.
             </p>
           </div>
         </div>

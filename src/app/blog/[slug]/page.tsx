@@ -14,6 +14,7 @@ import { FoodHygieneVideo } from '@/components/food-hygiene-video';
 import { NoiseAssessmentMedia } from '@/components/noise-assessment-media';
 import { ramiroTestimonial } from '@/lib/testimonials';
 import { ArticleTable } from '@/components/article-table';
+import { MEDISIGMA, organizationId } from '@/lib/organization';
 import { DEFAULT_OG_IMAGE } from '@/lib/social-metadata';
 
 export default async function PostPage(props: { params: Promise<{ slug: string }> }) {
@@ -72,7 +73,8 @@ export default async function PostPage(props: { params: Promise<{ slug: string }
     "author": author,
     "publisher": {
       "@type": "Organization",
-      "name": "Medisigma",
+      "@id": organizationId,
+      "name": MEDISIGMA.name,
       "url": "https://www.medisigma.pt",
       "logo": {
         "@type": "ImageObject",
@@ -146,7 +148,11 @@ export default async function PostPage(props: { params: Promise<{ slug: string }
                     <svg className="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                     </svg>
-                    <span className="break-words">{author.name}</span>
+                    {'@id' in author ? (
+                      <Link href={author.url} className="break-words underline underline-offset-4">{author.name}</Link>
+                    ) : (
+                      <span className="break-words">{author.name}</span>
+                    )}
                   </span>
                 )}
                 <span className="flex items-center gap-1">
@@ -258,7 +264,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   return {
     title: { absolute: metaTitle },
     description: metaDescription,
-    authors: [{ name: author.name }],
+    authors: [{ name: author.name, url: author.url }],
     openGraph: {
       title: metaTitle,
       description: metaDescription,

@@ -60,7 +60,7 @@ export function htmlToMarkdown(html: string) {
   }
 
   if (html.includes('data-contact-details')) {
-    markdown += `\n\n## Contactos Medisigma\n\nEmail: [${MEDISIGMA.email}](mailto:${MEDISIGMA.email})\n\nTelefone: [${MEDISIGMA.telephone}](tel:${MEDISIGMA.telephoneHref})`;
+    markdown += `\n\n## Contactos do Grupo Medisigma\n\nEmail: [${MEDISIGMA.email}](mailto:${MEDISIGMA.email})\n\nTelefone: [${MEDISIGMA.telephone}](tel:${MEDISIGMA.telephoneHref})`;
   }
   return `${markdown.replace(/\n{3,}/g, "\n\n")}\n`;
 }

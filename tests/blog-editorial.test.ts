@@ -30,6 +30,17 @@ test('author fallback is institutional and explicit people retain their actual n
   assert.deepEqual(getBlogAuthor(' Maria Silva '), { '@type': 'Person', name: 'Maria Silva' });
 });
 
+test('only named directors link to their profiles, preserving the original byline', () => {
+  for (const [byline, anchor] of [['Dra. Ana Simões', 'ana-simoes'], ['Ana Simões', 'ana-simoes'], ['Rui Simões', 'rui-simoes']]) {
+    const author = getBlogAuthor(byline);
+    assert.equal(author.name, byline);
+    assert.equal(author['@type'], 'Person');
+    assert.equal(author.url, 'https://www.medisigma.pt/sobre-nos/#' + anchor);
+  }
+  assert.ok(!('@id' in getBlogAuthor('Ana Simões Ferreira')));
+  assert.ok(!('@id' in getBlogAuthor('Equipa Medisigma')));
+});
+
 test('page title has a single brand suffix and preserves the training wording', () => {
   assert.equal(getBlogTitle('Medicina do Trabalho: Exames Obrigatórios | Medisigma - Medisigma'), 'Medicina do Trabalho: Exames Obrigatórios - Medisigma');
   assert.equal(getBlogTitle('40 Horas de Formação Obrigatória para Empresas'), '40 Horas de Formação Obrigatória para Empresas - Medisigma');

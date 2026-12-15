@@ -40,7 +40,7 @@ const aboutSchema = {
   description,
   inLanguage: 'pt-PT',
   mainEntity: { '@id': organizationId },
-  mentions: directors.map(directorSchema),
+  mentions: directors.map(director => ({ ...directorSchema(director), description: director.bio })),
 };
 
 export default function SobreNosPage() {
@@ -55,18 +55,31 @@ export default function SobreNosPage() {
           Sobre o Grupo Medisigma
         </h1>
         <p className="mt-5 text-pretty text-lg leading-8 text-foreground/80 sm:text-xl sm:leading-8">
-          O Grupo Medisigma, Lda., foi constituído a <time dateTime={MEDISIGMA.foundingDate}>11 de março de 2022</time>.
-          Com sede em Abrantes, presta serviços de saúde e segurança no trabalho a empresas de todo o país.
+          Com sede em Abrantes, o Grupo Medisigma presta serviços de saúde e segurança no trabalho a empresas de todo o país.
         </p>
 
-        <div id="historia-da-marca" className="mt-10 grid scroll-mt-28 gap-4 border-t pt-8 md:grid-cols-3 md:gap-10">
-          <h2 className="text-2xl font-semibold tracking-tight">A história da marca</h2>
-          <p className="leading-7 text-foreground/80 md:col-span-2">
-            As origens da marca remontam a 2002, quando Vítor Esteves e a mulher iniciaram
-            um projeto familiar de medicina do trabalho em Abrantes. A pedido das empresas
-            que acompanhavam, alargaram a atividade à segurança no trabalho, à segurança
-            alimentar e à formação profissional.
-          </p>
+        <div className="mt-10 grid gap-8 md:grid-cols-2 md:gap-14">
+          <section id="historia-da-marca" className="scroll-mt-28 border-t pt-6">
+            <h2 className="text-xl font-semibold tracking-tight">
+              <time dateTime="2002" className="mb-2 block text-4xl font-bold text-secondary dark:text-blue-300">2002</time>{' '}
+              Origem da marca
+            </h2>
+            <p className="mt-3 text-pretty leading-7 text-foreground/80">
+              Vítor Esteves e a mulher iniciaram em Abrantes o projeto familiar de medicina do trabalho
+              que deu origem à marca. A pedido das empresas que acompanhavam, alargaram
+              a atividade à segurança no trabalho, à segurança alimentar e à formação profissional.
+            </p>
+          </section>
+          <section id="constituicao-do-grupo" className="scroll-mt-28 border-t pt-6">
+            <h2 className="text-xl font-semibold tracking-tight">
+              <time dateTime="2022" className="mb-2 block text-4xl font-bold text-secondary dark:text-blue-300">2022</time>{' '}
+              Constituição do Grupo Medisigma, Lda.
+            </h2>
+            <p className="mt-3 text-pretty leading-7 text-foreground/80">
+              A sociedade Grupo Medisigma, Lda., foi constituída a <time dateTime={MEDISIGMA.foundingDate}>11 de março de 2022</time>.
+              Ana Simões e Rui Simões são os seus sócios-gerentes.
+            </p>
+          </section>
         </div>
       </section>
 
@@ -82,7 +95,7 @@ export default function SobreNosPage() {
             {directors.map((director) => (
               <article key={director.id} id={director.id} className="flex scroll-mt-28 flex-col items-start border-t pt-6">
                 <h3 className="text-2xl font-semibold tracking-tight">{director.name}</h3>
-                <p className="mt-1 font-medium text-secondary dark:text-blue-300">{director.jobTitle}</p>
+                <p className="mt-1 font-medium text-secondary dark:text-blue-300">{director.jobTitle} do {MEDISIGMA.name}</p>
                 <p className="my-4 text-pretty leading-7 text-foreground/80">{director.bio}</p>
                 <a
                   href={director.linkedin}

@@ -8,7 +8,7 @@ import { priorityServices } from '@/lib/technical-services';
 export const dynamic = 'force-dynamic';
 
 const baseUrl = 'https://www.medisigma.pt';
-const aboutLastModified = new Date('2026-12-14T00:00:00.000Z');
+const aboutLastModified = new Date('2026-12-15T00:00:00.000Z');
 const qualityPolicyPublished = new Date('2026-11-18T00:00:00.000Z');
 const bingLastModified = new Date('2026-10-16T00:00:00.000Z');
 const bingUpdatedPaths = new Set([

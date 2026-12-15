@@ -9,7 +9,7 @@ export const directors = [
     name: 'Ana Simões',
     jobTitle: 'Co-CEO',
     linkedin: 'https://www.linkedin.com/in/analbesimoes/',
-    bio: 'Filha de Vítor Esteves, Ana Simões é licenciada em Gestão de Recursos Humanos. Trabalha na área dos recursos humanos desde 2012 e na coordenação pedagógica da formação desde 2017.',
+    bio: 'Licenciada em Gestão de Recursos Humanos e mestre em Ciências do Trabalho e Relações Laborais, Ana Simões trabalha na área dos recursos humanos desde 2012 e na coordenação pedagógica da formação desde 2017.',
   },
   {
     id: 'rui-simoes',

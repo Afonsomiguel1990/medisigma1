@@ -8,7 +8,7 @@ export function RestaurantTestimonial() {
     <section id="testemunho-restauracao" aria-labelledby="testemunho-restauracao-title" className="mx-8 mb-12 border-y border-border py-8 md:mx-12 md:py-10">
       <div className="mx-auto grid max-w-5xl gap-6 sm:grid-cols-[112px_1fr] sm:items-center md:gap-8">
         <Link href={ramiroTestimonial.articleUrl} tabIndex={-1} aria-hidden="true" className="hidden sm:block">
-          <Image src={ramiroTestimonial.poster} alt="" width={112} height={160} className="h-40 w-28 rounded-lg object-cover" />
+          <Image src={ramiroTestimonial.poster} alt="Ver o testemunho do Restaurante O Ramiro sobre a Medisigma" width={112} height={160} className="h-40 w-28 rounded-lg object-cover" />
         </Link>
         <div>
           <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-secondary">Testemunho de um cliente da restauração</p>

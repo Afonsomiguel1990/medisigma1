@@ -12,7 +12,8 @@ export async function GET(request: Request) {
   if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start || end - start > 366 * 86400000) return NextResponse.json({ error: 'Escolha um intervalo válido até 366 dias.' }, { status: 400, headers: { 'Cache-Control': 'no-store' } });
   try {
     const analytics = await createLeadRepository().getAnalytics(new Date(start).toISOString(), new Date(end).toISOString());
-    if (!analytics || typeof analytics.submissions !== 'number') throw new Error('Invalid analytics');
+    if (!analytics || analytics.measurementVersion !== 3 || typeof analytics.submissions !== 'number' ||
+      typeof analytics.untrustedContactTelemetry?.clicks !== 'number') throw new Error('Invalid analytics');
     return NextResponse.json({ ...analytics, from, to }, { headers: { 'Cache-Control': 'no-store' } });
   } catch { return NextResponse.json({ error: 'Não foi possível carregar os dados. Nenhuma contagem foi substituída por zero.' }, { status: 503, headers: { 'Cache-Control': 'no-store' } }); }
 }

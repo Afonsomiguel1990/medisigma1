@@ -35,6 +35,7 @@ export interface SubmissionReceipt {
 export interface ContactClickInput {
   eventId: string;
   payloadHash: string;
+  trustClass: 'untrusted_public';
   channel: 'phone' | 'email' | 'whatsapp';
   pagina: string;
   url: string;
@@ -44,6 +45,12 @@ export interface ContactClickInput {
 }
 export interface ClickReceipt { status: 'accepted' | 'duplicate' | 'conflict'; eventId: string }
 export interface AnalyticsGroup { key: string; count: number }
+export interface UntrustedContactTelemetry {
+  clicks: number;
+  legacyClicks: number;
+  byChannel: AnalyticsGroup[];
+  byPage: AnalyticsGroup[];
+}
 export interface LeadAnalytics {
   measurementVersion?: number;
   excludedRecords?: AnalyticsGroup[];
@@ -51,17 +58,15 @@ export interface LeadAnalytics {
   submissions: number;
   serviceRequests: number;
   resourceRequests: number;
-  clicks: number;
   byService: AnalyticsGroup[];
   bySector: AnalyticsGroup[];
   bySource: AnalyticsGroup[];
   byPage: AnalyticsGroup[];
   notifications: AnalyticsGroup[];
-  clicksByChannel: AnalyticsGroup[];
   resourcesByResource: AnalyticsGroup[];
-  clicksByPage: AnalyticsGroup[];
   byEntryPage: AnalyticsGroup[];
   assistedArticles: AnalyticsGroup[];
   attributionStatus: AnalyticsGroup[];
-  legacyUnattributed: { contacts: number; clicks: number };
+  legacyUnattributed: { contacts: number };
+  untrustedContactTelemetry: UntrustedContactTelemetry;
 }
